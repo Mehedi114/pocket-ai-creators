@@ -3,6 +3,17 @@
  */
 (() => {
  'use strict';
+ // Reveal connected calligraphy as one line, preserving ligatures and translations.
+ const welcome=document.querySelector('.helper-hero h1');
+ const reveal=()=>{
+  if(!welcome||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+  if(document.querySelector('dialog[open]'))return;
+  welcome.getAnimations?.().forEach(animation=>animation.cancel());
+  welcome.animate?.([{clipPath:'inset(0 100% 0 0)',opacity:.3},{clipPath:'inset(0 0% 0 0)',opacity:1}],{duration:1800,easing:'cubic-bezier(.2,.6,.3,1)'});
+ };
+ window.addEventListener('ph-brand-intro-done',()=>queueMicrotask(reveal));
+ window.addEventListener('ph-tour-closed',reveal);
+ window.addEventListener('pageshow',reveal);
  const key='ph-brand-intro-day-v1';
  const now=new Date(),day=[now.getFullYear(),now.getMonth()+1,now.getDate()].join('-');
  if(!document.body.classList.contains('helper-home')||location.hash||new URLSearchParams(location.search).has('tool'))return;

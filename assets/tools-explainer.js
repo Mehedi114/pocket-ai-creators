@@ -37,7 +37,7 @@ function open(manual=false){
  if(kind==='photo')sceneHost.append(node('p','Illustrations only. Results depend on your photo.','tour-note'));
  dialog.querySelector('.tour-position').textContent=(i+1)+' / '+scenes.length;sceneHost.scrollTop=0;
  }
- function close(){if(closed)return;closed=true;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',close);motion?.removeEventListener?.('change',motionChange);if(dialog.open)dialog.close();dialog.remove();document.documentElement.style.overflow=overflow;active=null;opening=false;if(prior?.isConnected)prior.focus({preventScroll:true});}
+ function close(){if(closed)return;closed=true;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',close);motion?.removeEventListener?.('change',motionChange);if(dialog.open)dialog.close();dialog.remove();document.documentElement.style.overflow=overflow;active=null;opening=false;if(prior?.isConnected)prior.focus({preventScroll:true});window.dispatchEvent(new Event('ph-tour-closed'));}
  function updatePause(){dialog.classList.toggle('tour-paused',paused||document.hidden);dialog.querySelector('.tour-pause').textContent=tr(paused?'Play':'Pause');}
  function tick(now){if(closed)return;if(!paused&&!document.hidden)elapsed+=(now-last)/1000;last=now;if(elapsed>=total){close();return;}let end=0;const next=scenes.findIndex(s=>{end+=s[3];return elapsed<end;});if(next!==index)render(next);dialog.querySelector('.tour-track span').style.transform='scaleX('+Math.min(elapsed/total,1)+')';if(!paused&&!document.hidden)frame=requestAnimationFrame(tick);}
  function visibility(){cancelAnimationFrame(frame);last=performance.now();updatePause();if(!document.hidden&&!paused)frame=requestAnimationFrame(tick);}
@@ -49,6 +49,7 @@ function open(manual=false){
  try{document.body.append(dialog);render(0);dialog.showModal();active=dialog;opening=false;remember();document.documentElement.style.overflow='hidden';dialog.querySelector('.tour-skip').focus({preventScroll:true});document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',close);motion?.addEventListener?.('change',motionChange);updatePause();last=performance.now();if(!paused)frame=requestAnimationFrame(tick);}catch{close();}
 }
 const replay=document.createElement('button');replay.type='button';replay.className='button outline tour-replay';replay.textContent=tr('Watch tools tour');replay.onclick=()=>open(true);document.querySelector('footer')?.prepend(replay);
+document.querySelectorAll('[data-watch-tour]').forEach(button=>button.addEventListener('click',()=>open(true)));
 window.addEventListener('ph-brand-intro-done',()=>open(),{once:true});
 // If today's brand animation was already seen, the tour may still be due.
 setTimeout(()=>{if(!document.querySelector('#ph-intro'))open();},100);

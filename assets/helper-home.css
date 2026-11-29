@@ -181,3 +181,8 @@ html:has(#category-dialog[open]){overflow:hidden}
 @font-face{font-family:'Great Vibes';src:url('/assets/fonts/great-vibes/latin-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 html:lang(en) .helper-home .helper-hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(43px,5.4vw,65px);line-height:1.35;letter-spacing:0;max-width:740px;text-wrap:balance;padding:5px 4px}
 @media(max-width:700px){html:lang(en) .helper-home .helper-hero h1{font-size:clamp(37px,8.5vw,49px);line-height:1.35;max-width:480px}.helper-home .helper-hero{padding-block:20px}}
+
+.welcome-tour-action{display:flex;justify-content:center;margin:18px 0 8px}
+.welcome-tour-action button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 23px;border-radius:14px;cursor:pointer}
+.welcome-tour-action button span{font-size:10px;background:#ffffff18;border:1px solid #b5d4ff33;border-radius:20px;padding:4px 9px}
+@media(max-width:700px){.welcome-tour-action button{width:100%;max-width:380px;font-size:13px}}
