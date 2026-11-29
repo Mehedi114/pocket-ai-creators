@@ -51,3 +51,27 @@ body dialog :is(input,textarea,select){background:#0b1628!important;color:#e4eff
 body dialog :is(legend,label,small,li){color:#c8daf2!important}
 /* Preserve content pixels, checkerboard transparency and white A4/QR output. */
 body #qr-preview{background:#fff!important;color:#142238!important;color-scheme:light}
+/* Creator credit and both site-owned install surfaces. */
+body .helper-creator{
+ background:radial-gradient(ellipse at 100% 0%,#315a9345,transparent 65%),linear-gradient(125deg,#12243c,#172e4c)!important;
+ border:1px solid #385778!important;box-shadow:inset 0 1px 0 #b4d2ff15,0 12px 32px #0003!important;
+}
+body .helper-creator h2{color:#f0f6ff!important}
+body .helper-creator p,body .helper-creator small{color:#b7cbe5!important}
+body .helper-creator .creator-role,body .helper-creator .eyebrow{color:#91c5ff!important}
+body .helper-creator img{border:3px solid #6d96c466!important;box-shadow:0 5px 0 #0b192d,0 12px 25px #0004!important}
+body .creator-contact-links .text-link{background:#1b3452;border:1px solid #3b5a7e;border-radius:12px;padding:11px 15px}
+body .creator-contact-links .text-link>span{color:#bbddff!important}
+body .creator-contact-links .text-link:hover{background:#24466e;border-color:#7aa5df}
+body :is(.pwa-install-reminder,.pwa-install-dialog){
+ background:radial-gradient(ellipse at top right,#31598d55,transparent 70%),linear-gradient(140deg,#172c47,#0e1c30)!important;
+ border:1px solid #4c719b!important;color:#edf5ff!important;box-shadow:inset 0 1px 0 #c9e1ff18,0 18px 48px #0007!important;
+}
+body .pwa-install-reminder strong,body .pwa-install-dialog h2{color:#f0f6ff!important}
+body .pwa-install-reminder p,body .pwa-install-dialog p{color:#b8cee9!important}
+body .pwa-actions button,body .pwa-reminder-actions button{background:#203958!important;color:#d8e9ff!important;border:1px solid #47678e!important}
+body .pwa-install-button,body #pwa-confirm,body .pwa-reminder-actions [data-install]{
+ background:linear-gradient(135deg,#3c8bf0,#265bc5)!important;color:white!important;border:1px solid #74adf477!important;
+ box-shadow:inset 0 1px 0 #d6e8ff30,0 4px 12px #0003!important;
+}
+body .pwa-install-dialog::backdrop{background:#020713b3}
