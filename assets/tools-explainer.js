@@ -46,7 +46,8 @@ function open(manual=false){
  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('close',close);
  try{document.body.append(dialog);render(0);dialog.showModal();active=dialog;opening=false;remember();document.documentElement.style.overflow='hidden';dialog.querySelector('.tour-skip').focus({preventScroll:true});document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',close);motion?.addEventListener?.('change',motionChange);updatePause();last=performance.now();if(!paused)frame=requestAnimationFrame(tick);}catch{close();}
 }
-const replay=document.createElement('button');replay.type='button';replay.className='button outline tour-replay';replay.textContent=tr('Watch tools tour');replay.onclick=()=>open(true);document.querySelector('footer')?.prepend(replay);
+window.PHToolsTour=open;
+const replay=document.createElement('button');replay.type='button';replay.className='button outline tour-replay';replay.textContent=tr('Watch tools tour');replay.onclick=()=>open(true);if(!document.querySelector('footer .tour-replay'))document.querySelector('footer')?.prepend(replay);
 document.querySelectorAll('[data-watch-tour]').forEach(button=>button.addEventListener('click',()=>open(true)));
 window.addEventListener('ph-brand-intro-done',()=>open(),{once:true});
 // If today's brand animation was already seen, the tour may still be due.

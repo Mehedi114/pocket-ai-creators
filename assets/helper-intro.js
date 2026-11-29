@@ -9,7 +9,7 @@
   if(!welcome||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
   if(document.querySelector('dialog[open]'))return;
   welcome.getAnimations?.().forEach(animation=>animation.cancel());
-  welcome.animate?.([{clipPath:'inset(0 100% 0 0)',opacity:.3},{clipPath:'inset(0 0% 0 0)',opacity:1}],{duration:1800,easing:'cubic-bezier(.2,.6,.3,1)'});
+  welcome.animate?.([{transform:'translateY(10px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:1800,easing:'cubic-bezier(.2,.6,.3,1)'});
  };
  window.addEventListener('ph-brand-intro-done',reveal);
  window.addEventListener('ph-tour-closed',reveal);

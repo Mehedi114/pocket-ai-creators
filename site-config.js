@@ -1,5 +1,7 @@
 // Public settings only. NEVER put provider API keys or secrets here.
 window.POCKET_SITE = {
+  // Delay opted-in advertising until the first render has settled.
+  adLoadDelayMs: 6000,
   // Public read-only policy. Owner updates are protected by Supabase RLS.
   adPolicy: {
     url: 'https://hypcrygviekhvqbthktj.supabase.co/rest/v1/ph_ad_settings?id=eq.true&select=enabled,banner,popunder,social',

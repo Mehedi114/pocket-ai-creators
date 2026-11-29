@@ -3,9 +3,9 @@ import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const tick=()=>new Promise(r=>setTimeout(r,0));
 for(const mode of ['on','off','banner-off','failure','malformed','withdraw']){
- const dom=new JSDOM(readFileSync('index.html','utf8'),{url:'https://pockethelper.phapps.workers.dev',runScripts:'outside-only'}),w=dom.window,d=w.document;
+ const dom=new JSDOM(readFileSync('index.html','utf8'),{url:'https://pockethelper.phapps.workers.dev',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window,d=w.document;
  w.HTMLDialogElement.prototype.close=function(){this.open=false;};
- w.eval(readFileSync('site-config.js','utf8'));
+ w.eval(readFileSync('site-config.js','utf8'));w.POCKET_SITE.adLoadDelayMs=0;
  let policyCalls=0,bannerCalls=0,release;
  w.fetch=async url=>{
   if(url.includes('ph_ad_settings')){policyCalls++;

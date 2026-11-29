@@ -10,6 +10,7 @@
  const session = {};
  const state = {banner:'Waiting for your choice.',popunder:'Separate permission required.',social:'Separate permission required.'};
  let loading = false, mounted = false, revision = 0, frame = null, frameToken = '', bannerTimer;
+ let delayedLoad=null;
  const vendorScripts = new Map();
  const vendorTimers = new Map();
  let policy=null,policyPending=null,policyChecked=0;
@@ -147,11 +148,20 @@
   // Match publisher instructions: popunder in head, Social Bar at body end.
   (kind==='popunder'?document.head:document.body).appendChild(script);
  }
+ function cancelScheduled(){clearTimeout(delayedLoad);delayedLoad=null;}
  function loadAll() {
-  void loadBanner();loadVendor('popunder',config.popunderScriptUrl,'adsterra-popunder');loadVendor('social',config.socialBarScriptUrl,'adsterra-social-bar');
+  if(preference('banner')!=='accepted'||delayedLoad!==null)return;
+  const run=()=>{delayedLoad=null;if(preference('banner')!=='accepted')return;
+   if(document.hidden||document.querySelector('#ph-intro[open],#ph-explainer[open]')){delayedLoad=setTimeout(run,2000);return;}
+   void loadBanner();loadVendor('popunder',config.popunderScriptUrl,'adsterra-popunder');loadVendor('social',config.socialBarScriptUrl,'adsterra-social-bar');
+  };
+  const delay=Number.isFinite(config.adLoadDelayMs)?Math.max(0,config.adLoadDelayMs):6000;
+  if(delay===0)run();else delayedLoad=setTimeout(run,delay);
  }
+ window.addEventListener('pagehide',cancelScheduled);
+
  function saveChoice(value,popunder=false,social=false) {
-  revision++;
+  cancelScheduled();revision++;
   const reload=[['popunder',popunder],['social',social]].some(([kind,allow])=>vendorScripts.has(kind)&&(value!=='accepted'||!allow));
   store('banner',value);store('popunder',value==='accepted'&&popunder?'accepted':'rejected');store('social',value==='accepted'&&social?'accepted':'rejected');
   $('#consent-dialog').close();refreshChoice();

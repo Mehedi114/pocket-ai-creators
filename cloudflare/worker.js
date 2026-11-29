@@ -89,6 +89,10 @@ export default {
                     for (const { key, value } of rule.headers) response.headers.set(key, value);
                 }
             }
+            // Only content-fingerprinted assets can safely be immutable across releases.
+            if (response.status === 200 && /^\/assets\/.*\.[a-f0-9]{12}\.(webp|png|jpg|woff2|js|css)$/.test(url.pathname)) {
+                response.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+            }
             if (url.pathname === '/studio.html') response.headers.set('Cache-Control', 'no-store');
             return response;
         } catch {
