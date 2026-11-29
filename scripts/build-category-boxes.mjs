@@ -4,13 +4,13 @@ const context={window:{}};vm.runInNewContext(fs.readFileSync('assets/tool-catalo
 const tools=context.window.POCKET_TOOL_CATALOG.filter(t=>!t.isAI);
 const groups=[
  ['photo','◈','Photo & Print','ছবি এডিট ও প্রিন্ট',['Photo'],'#69c7ff'],
- ['study','▤','Study & Notes','পড়াশোনা ও নোট',['Student'],'#b79bff'],
- ['files','▧','PDF & Files','ফাইলের কাজ',['Files'],'#6de4d1'],
- ['finance','%','Finance & Calculators','হিসাব ও ক্যালকুলেটর',['Finance'],'#ffcc80'],
- ['daily','⌘','Everyday Tools','প্রতিদিনের প্রয়োজন',['Everyday','Writing'],'#8bc7ff'],
- ['creative','✦','Creator & Marketing','কনটেন্ট ও মার্কেটিং',['Creators','Marketing'],'#ffa5d6'],
- ['developer','{ }','Developer Tools','কোড ও ডেটা',['Developer'],'#8ce4ae'],
- ['audio','♫','Audio Learning','শুনে শিখি',[],'#b2acff']
+ ['study','▤','Study & Notes','পড়াশোনা ও নোট',['Student'],'#9faaff'],
+ ['files','▧','PDF & Files','ফাইলের কাজ',['Files'],'#66d9e8'],
+ ['finance','%','Finance & Calculators','হিসাব ও ক্যালকুলেটর',['Finance'],'#80b6ff'],
+ ['daily','⌘','Everyday Tools','প্রতিদিনের প্রয়োজন',['Everyday','Writing'],'#77ccf5'],
+ ['creative','✦','Creator & Marketing','কনটেন্ট ও মার্কেটিং',['Creators','Marketing'],'#aaa2ff'],
+ ['developer','{ }','Developer Tools','কোড ও ডেটা',['Developer'],'#71cedb'],
+ ['audio','♫','Audio Learning','শুনে শিখি',[],'#90baff']
 ];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const study=[['Study Planner','planner'],['Flashcards & Revision','cards'],['Pomodoro Focus Timer','focus'],['Notes Organizer','notes'],['Presentation Outline','outline'],['Calendar Export','planner']].map(([name,id])=>({name,href:'/study-tools.html#'+id}));

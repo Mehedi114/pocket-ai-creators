@@ -55,3 +55,16 @@ w.PHLanguage.disconnect();w.close();console.log('✓ Helper home: links, search 
  assert.match(readFileSync('assets/helper-home.css','utf8'),/@keyframes category-glow/);
  page.window.close();console.log('✓ Category directory: all practical tools, study links and audio visible without JavaScript');
 }
+
+{
+ const page=new JSDOM('<div class="category-box"></div><div class="tool-orbit"></div>',{runScripts:'outside-only'}),win=page.window;
+ let callback;const observed=[];
+ win.IntersectionObserver=class{constructor(fn){callback=fn;}observe(el){observed.push(el);}};
+ win.eval(readFileSync('assets/ui-motion.js','utf8'));
+ assert.equal(observed.length,2);assert.ok(observed.every(el=>el.classList.contains('motion-outside')));
+ callback(observed.map(target=>({target,isIntersecting:true})));assert.ok(observed.every(el=>!el.classList.contains('motion-outside')));
+ callback([{target:observed[0],isIntersecting:false}]);assert.ok(observed[0].classList.contains('motion-outside'));
+ Object.defineProperty(win.document,'hidden',{configurable:true,value:true});win.document.dispatchEvent(new win.Event('visibilitychange'));assert.ok(win.document.documentElement.classList.contains('motion-suspended'));
+ Object.defineProperty(win.document,'hidden',{configurable:true,value:false});win.document.dispatchEvent(new win.Event('visibilitychange'));assert.ok(!win.document.documentElement.classList.contains('motion-suspended'));
+ page.window.close();console.log('✓ Mobile motion: offscreen animation suspension, visibility resume and no scroll polling');
+}

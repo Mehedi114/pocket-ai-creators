@@ -114,3 +114,9 @@ body .desk-controls legend{padding-inline:7px;color:#b9d9ff}
 body .desk-controls label{line-height:1.8}
 body .desk-controls input[type=range]{min-height:30px;accent-color:#78b5ff}
 body .desk-controls button{min-height:44px}
+/* Avoid full-width backdrop blur and oversized shadows on touch screens. */
+@media(max-width:760px){
+ body :is(.helper-bottom-nav,.cms-sidebar){backdrop-filter:none;background:#0c182a!important}
+ body :is(.helper-card,.tool-card,.service-card,.episode-card,.blog-card){box-shadow:0 3px 10px #0002!important}
+ body .tool-orbit-icon{box-shadow:inset 0 1px 0 #b3d4ff20,0 3px 0 #0a172c!important}
+}

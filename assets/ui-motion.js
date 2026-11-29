@@ -28,3 +28,16 @@
  reduced?.addEventListener?.('change',clear);
  window.addEventListener('pagehide',clear);
 })();
+
+/* Suspend decorative work offscreen/when hidden. No scroll handler or layout polling. */
+(() => {
+ const root=document.documentElement;
+ const visibility=()=>root.classList.toggle('motion-suspended',document.hidden);
+ document.addEventListener('visibilitychange',visibility);visibility();
+ const targets=document.querySelectorAll('.category-box,.tool-orbit');
+ if(!targets.length||!('IntersectionObserver' in window))return;
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)entry.target.classList.toggle('motion-outside',!entry.isIntersecting);
+ },{rootMargin:'80px 0px',threshold:0});
+ for(const target of targets){target.classList.add('motion-outside');observer.observe(target);}
+})();
