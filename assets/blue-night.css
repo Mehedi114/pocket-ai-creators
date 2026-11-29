@@ -106,3 +106,11 @@ body .cover-paper,body .cover-paper canvas{background:#fff!important;color:#1422
  html body{background:#fff!important;color:#111!important;color-scheme:light}
  body .cover-workspace,body .cover-preview,body .cover-paper,body .cover-paper canvas{background:#fff!important;color:#111!important;box-shadow:none!important;border:0!important}
 }
+/* Editor selected states must remain obvious against the global button theme. */
+body[data-editor] .view-switch button[aria-pressed=true],body[data-editor] .quiet[aria-pressed=true]{background:linear-gradient(135deg,#397ed6,#2452a1)!important;color:#fff!important;border-color:#8cbfff!important}
+body[data-editor] .editor-stage{border:1px solid #375577;box-shadow:inset 0 2px 14px #0002}
+body .desk-controls fieldset{padding:20px;border-radius:17px}
+body .desk-controls legend{padding-inline:7px;color:#b9d9ff}
+body .desk-controls label{line-height:1.8}
+body .desk-controls input[type=range]{min-height:30px;accent-color:#78b5ff}
+body .desk-controls button{min-height:44px}

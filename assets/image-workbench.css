@@ -15,3 +15,46 @@ body{background:radial-gradient(ellipse at 0 0,#cee9d7,transparent 55%),linear-g
  body[data-editor=retouch] input[type=range]{height:30px}
  body[data-editor=retouch] .edit-section h2{margin-bottom:8px}
 }
+/* Photo desk refinement: clear steps, calm controls and an always-visible canvas. */
+body[data-editor] .editor-heading{padding:30px 0 22px}
+body[data-editor] .editor-heading h1{font-size:clamp(30px,4vw,46px);margin:12px 0;letter-spacing:-1.3px}
+body[data-editor] .local-badge{margin-top:10px}
+body[data-editor] .editor-upload{padding:24px;gap:18px;border-style:dashed;border-radius:20px}
+body[data-editor].editor-active .editor-upload{padding:12px 18px;justify-content:space-between}
+body[data-editor].editor-active .editor-upload .upload-icon{display:none}
+body[data-editor] .editor-workspace{grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+body[data-editor] .editor-preview{border-radius:22px;padding:16px;top:16px}
+body[data-editor] .preview-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;border-radius:13px;margin-bottom:12px}
+body[data-editor] .view-switch{display:flex;gap:3px;padding:3px;border-radius:10px}
+body[data-editor] .view-switch button{min-height:40px;padding:8px 15px;border:0;border-radius:8px;font-weight:600}
+body[data-editor] #image-size{font-size:10px;font-variant-numeric:tabular-nums;margin-left:auto}
+body[data-editor] #reset-editor{font-size:11px}
+body[data-editor] .editor-stage{position:relative;min-height:320px;border-radius:14px;background:repeating-conic-gradient(#182a41 0% 25%,#21364f 0% 50%) 50%/22px 22px;padding:22px}
+.preview-mode-badge{position:absolute;left:12px;top:10px;z-index:2;background:#091526dc;color:#d7e9ff;border:1px solid #7597c444;border-radius:6px;padding:4px 8px;font-size:9px;letter-spacing:1.3px;pointer-events:none}
+body[data-editor] .editor-panel{counter-reset:edit-step;gap:12px}
+body[data-editor] .edit-section{padding:20px;border-radius:16px}
+body[data-editor] .edit-section h2::before,body[data-editor] .edit-section summary::before{counter-increment:edit-step;content:counter(edit-step,decimal-leading-zero);font-size:10px;letter-spacing:1px;color:#8bbcff;margin-right:10px}
+body[data-editor] .edit-section label{position:relative;font-size:12px;margin-top:18px}
+.slider-value{float:right;min-width:40px;text-align:center;border:1px solid #42658d;border-radius:6px;color:#d9ebff;background:#1d3857;font-size:11px;font-variant-numeric:tabular-nums;padding:0 6px}
+body[data-editor] .edit-section input[type=range]{height:30px;cursor:ew-resize;accent-color:#77b5ff;touch-action:pan-y}
+body[data-editor] .quiet{min-height:44px}
+body[data-editor] .colour-swatches{gap:12px;padding:5px 2px}
+body[data-editor] .colour-swatches button{width:42px;height:42px;border-radius:12px}
+body[data-editor] .colour-swatches button[aria-pressed=true]{outline:3px solid #79b8ff;outline-offset:3px;box-shadow:0 5px 12px #0004}
+body[data-editor] #face-guide{border-color:#93caff}
+body[data-editor] .export-section{position:sticky;bottom:12px}
+@media(max-width:850px){
+ body[data-editor] .editor-workspace{grid-template-columns:1fr}
+ body[data-editor].editor-active #workspace{display:flex;flex-direction:column;gap:10px;height:calc(100dvh - 12px);min-height:460px;scroll-margin-top:6px}
+ body[data-editor] .editor-preview{position:relative;top:auto;padding:8px;flex:0 0 auto;width:100%}
+ body[data-editor] .preview-toolbar{padding:6px;gap:5px;margin-bottom:7px}
+ body[data-editor] .view-switch button{padding:6px 10px;min-height:36px}
+ body[data-editor] #change-image,body[data-editor] #reset-editor{min-height:36px;padding:6px 9px}
+ body[data-editor] .editor-stage{height:32dvh;min-height:140px;padding:8px}
+ body[data-editor] #editor-canvas{max-height:calc(32dvh - 16px);max-width:100%;object-fit:contain}
+ body[data-editor] #preview-hint{font-size:10px;margin:5px 3px}
+ body[data-editor] .editor-panel{display:block;flex:1;width:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:16px;padding:8px 12px 20px}
+ body[data-editor] .edit-section{padding:13px 5px;border-radius:10px;margin-bottom:8px}
+ body[data-editor] .export-section{position:static}
+}
+@media(max-width:390px){body[data-editor] #image-size{width:100%;text-align:right}}
