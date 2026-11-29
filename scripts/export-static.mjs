@@ -42,7 +42,7 @@ for(const file of files.filter(f=>f.endsWith('.html')&&!['admin.html','offline.h
 // request must not turn the service directory into an unstyled wall of links.
 // Source CSS remains shared/editable; only the exported homepage is transformed.
 let homepage=await readFile(path.join(output,'index.html'),'utf8');
-for(const file of ['site.css','assets/helper-home.css','assets/helper-intro.css','assets/language.css','assets/pwa-install.css']){
+for(const file of ['site.css','assets/helper-home.css','assets/helper-intro.css','assets/tools-explainer.css','assets/language.css','assets/pwa-install.css']){
  const css=await readFile(path.join(root,file),'utf8');
  if(/<\/style/i.test(css))throw new Error('Unsafe inline stylesheet: '+file);
  const links=homepage.match(/<link\b[^>]*>/g)||[];

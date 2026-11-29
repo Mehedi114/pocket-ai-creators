@@ -26,7 +26,7 @@ console.log('✓ Vercel output: sitemap pages, browser assets, codec, consent an
 // No external stylesheet requests are needed to render the deployed home layout.
 const home=new JSDOM(readFileSync('public/index.html','utf8'));
 assert.equal(home.window.document.querySelectorAll('link[rel="stylesheet"]').length,0);
-for(const file of ['site.css','assets/helper-home.css','assets/helper-intro.css','assets/language.css','assets/pwa-install.css']){
+for(const file of ['site.css','assets/helper-home.css','assets/helper-intro.css','assets/tools-explainer.css','assets/language.css','assets/pwa-install.css']){
  const style=[...home.window.document.querySelectorAll('style[data-home-style]')].find(el=>el.dataset.homeStyle===file);
  assert.ok(style,'Missing inline style '+file);
  assert.equal(style.textContent,readFileSync(file,'utf8'));
