@@ -3,7 +3,7 @@
  let deferred=null,timer,reminder;
  const seenKey='ph-install-reminder-seen';
  function markSeen(){try{sessionStorage.setItem(seenKey,'1');}catch{}}
- function dismiss(){clearTimeout(timer);reminder?.remove();markSeen();}
+ function dismiss(){document.documentElement.classList.remove('install-reminder-visible');clearTimeout(timer);reminder?.remove();markSeen();}
  function knownInstalled(){try{return localStorage.getItem('ph-pwa-installed')==='1';}catch{return false;}}
  const standalone=()=>window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone===true;
  const button=document.createElement('button');button.type='button';button.className='pwa-install-button';button.textContent='Install Pocket Helper';button.hidden=standalone();
@@ -24,9 +24,9 @@
   if(document.visibilityState==='hidden'||document.querySelector('dialog[open],#privacy-notice:not([hidden])')||document.activeElement?.matches('input,textarea,select,[contenteditable="true"]')){timer=setTimeout(remind,4000);return;}
   markSeen();reminder=document.createElement('aside');reminder.className='pwa-install-reminder';reminder.setAttribute('aria-label','Install Pocket Helper');
   reminder.innerHTML='<div><strong>Pocket Helper, এক tap দূরে।</strong><p>Home screen-এ রাখো, app-এর মতো খোলো।</p></div><div class="pwa-reminder-actions"><button type="button" data-install>Install App</button><button type="button" data-dismiss>পরে করব</button></div>';
-  reminder.querySelector('[data-install]').onclick=()=>button.click();reminder.querySelector('[data-dismiss]').onclick=dismiss;document.body.append(reminder);
+  reminder.querySelector('[data-install]').onclick=()=>button.click();reminder.querySelector('[data-dismiss]').onclick=dismiss;document.body.append(reminder);document.documentElement.classList.add('install-reminder-visible');
  }
  timer=setTimeout(remind,12000);
- window.addEventListener('pagehide',()=>{clearTimeout(timer);reminder?.remove();});
+ window.addEventListener('pagehide',()=>{document.documentElement.classList.remove('install-reminder-visible');clearTimeout(timer);reminder?.remove();});
  if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 })();
