@@ -39,7 +39,7 @@ console.log('✓ Homepage styling is embedded and renders without fetching exter
 for(const file of walk('public').filter(f=>f.endsWith('.html'))){
  const html=readFileSync(file,'utf8');
  if(file.endsWith('adsterra-banner.html')){assert.ok(!html.includes('blue-night.css'));continue;}
- assert.ok(html.includes('blue-night.css?v=5-all-pages')||html.includes('data-colour-trial="blue-night"'),'Missing Blue Night theme: '+file);
+ assert.ok(html.includes('data-colour-trial="blue-night"'),'Missing embedded Blue Night theme: '+file);
 }
 assert.ok(existsSync('public/assets/blue-night.css'));
 console.log('✓ Blue Night theme covers exported internal pages; ad frame and content canvases stay separate');

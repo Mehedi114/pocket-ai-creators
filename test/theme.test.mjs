@@ -3,9 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const pages=fs.readdirSync('public',{recursive:true}).filter(name=>name.endsWith('.html')&&name!=='adsterra-banner.html');
 for(const name of pages){
- const dom=new JSDOM(fs.readFileSync('public/'+name,'utf8'));
- const d=dom.window.document;
- for(const link of d.querySelectorAll('link[rel=stylesheet]')){let path='public'+new URL(link.href,'https://x').pathname;if(fs.existsSync(path)){const style=d.createElement('style');style.textContent=fs.readFileSync(path,'utf8');link.replaceWith(style);}}
+ const html=fs.readFileSync('public/'+name,'utf8').replace(/<link\b[^>]*rel="stylesheet"[^>]*>/g,tag=>{
+  const href=tag.match(/href="([^"]+)"/)?.[1];if(!href)return tag;
+  const path='public'+new URL(href,'https://x').pathname;
+  return fs.existsSync(path)?'<style>'+fs.readFileSync(path,'utf8')+'</style>':tag;
+ });
+ const dom=new JSDOM(html),d=dom.window.document;
  if(name==='assignment-cover.html'){
   assert.equal(dom.window.getComputedStyle(d.querySelector('.cover-paper')).backgroundColor,'rgb(255, 255, 255)');
   assert.equal(dom.window.getComputedStyle(d.querySelector('#cover-canvas')).backgroundColor,'rgb(255, 255, 255)');
