@@ -68,3 +68,13 @@ w.PHLanguage.disconnect();w.close();console.log('✓ Helper home: links, search 
  Object.defineProperty(win.document,'hidden',{configurable:true,value:false});win.document.dispatchEvent(new win.Event('visibilitychange'));assert.ok(!win.document.documentElement.classList.contains('motion-suspended'));
  page.window.close();console.log('✓ Mobile motion: offscreen animation suspension, visibility resume and no scroll polling');
 }
+{
+ const page=new JSDOM(readFileSync('index.html','utf8'),{runScripts:'outside-only'}),win=page.window,doc=win.document;
+ win.HTMLDialogElement.prototype.showModal=function(){this.open=true;};win.HTMLDialogElement.prototype.close=function(){this.open=false;};
+ for(const file of ['tool-catalog','helper-home'])win.eval(readFileSync('assets/'+file+'.js','utf8'));
+ assert.equal(doc.querySelectorAll('.category-box>ul[hidden]').length,8);
+ doc.querySelector('[data-category-open="study"]').click();assert.equal(doc.querySelector('#category-dialog').open,true);assert.equal(doc.querySelectorAll('#category-dialog-links a').length,7);
+ doc.querySelector('#category-close').click();assert.equal(doc.querySelector('#category-dialog').open,false);
+ doc.querySelector('[data-category-open="photo"]').click();assert.equal(doc.querySelectorAll('#category-dialog-links a').length,3);
+ page.window.close();console.log('✓ Compact categories: hidden lists, correct dialog links, close and category switching');
+}

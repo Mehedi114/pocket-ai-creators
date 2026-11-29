@@ -1,6 +1,18 @@
 /* Dashboard filtering; shared language.js owns UI copy and locale persistence. */
 (() => {
  const grid=document.querySelector('#helper-grid');if(!grid)return;
+ const categoryDialog=document.querySelector('#category-dialog');
+ if(categoryDialog){
+  document.querySelectorAll('[data-category-open]').forEach(button=>button.addEventListener('click',()=>{
+   const box=button.closest('.category-box');
+   document.querySelector('#category-dialog-title').textContent=box.querySelector('.category-title').textContent;
+   const list=document.querySelector('#category-dialog-links');list.replaceChildren(...[...box.querySelectorAll('li')].map(li=>li.cloneNode(true)));
+   categoryDialog.style.setProperty('--neon',box.style.getPropertyValue('--neon'));
+   categoryDialog.showModal();
+  }));
+  document.querySelector('#category-close').addEventListener('click',()=>categoryDialog.close());
+  categoryDialog.addEventListener('click',event=>{if(event.target===categoryDialog){const r=categoryDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)categoryDialog.close();}});
+ }
  const orbit=document.querySelector('#tool-orbit-track');
  if(orbit){
   const group=document.createElement('div');group.className='tool-orbit-group';
