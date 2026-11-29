@@ -8,3 +8,10 @@
 @keyframes tour-enter{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}@keyframes tour-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes tour-wave{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media(max-width:600px){#ph-explainer{width:calc(100% - 16px);height:calc(100dvh - 16px);border-radius:18px}.tour-top{padding:15px 18px}.tour-scene{padding:18px 14px}.tour-cards,.tour-ai .tour-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tour-card{padding:12px;border-radius:14px}.tour-visual{height:85px;gap:5px}.tour-icon{font-size:30px;min-width:35px}.tour-portrait{width:45px;height:65px}.tour-card h3{font-size:12px;margin-top:10px}.tour-card p{font-size:10px}.tour-heading{margin-bottom:18px}.tour-controls{gap:8px;padding-inline:12px}.tour-controls button{padding:10px 14px}.tour-ai .tour-visual{height:45px}.tour-eyebrow{letter-spacing:1px;font-size:9px}.tour-lines{width:40px}}
 @media(prefers-reduced-motion:reduce){#ph-explainer *{animation:none!important;transition:none!important}}
+
+/* Cinematic presentation: edge-to-edge, without a dialog frame or panel outlines. */
+body #ph-explainer{inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0!important;border-radius:0;box-shadow:none!important}
+#ph-explainer .tour-top,#ph-explainer .tour-controls{border:0}
+#ph-explainer .tour-card{border:0;box-shadow:none}
+#ph-explainer .tour-top{padding-top:max(18px,env(safe-area-inset-top))}
+#ph-explainer .tour-scene{width:min(1100px,100%);box-sizing:border-box;align-self:center}

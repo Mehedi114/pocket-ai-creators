@@ -23,9 +23,9 @@ function open(manual=false){
  if(!manual&&(motion?.matches||!due()||document.hidden||location.hash||new URLSearchParams(location.search).has('tool')))return;
  if(document.querySelector('dialog[open]'))return;
  opening=true;const dialog=document.createElement('dialog');dialog.id='ph-explainer';dialog.setAttribute('aria-label',tr('Pocket Helper tools tour'));
- dialog.innerHTML='<div class="tour-top"><span class="tour-brand">pocket helper.</span><span class="tour-position"></span></div><div class="tour-scene"></div><div class="tour-controls"><button type="button" class="tour-pause">Pause</button><button type="button" class="tour-next">Next →</button><button type="button" class="tour-skip" autofocus>Skip intro →</button></div><div class="tour-track" aria-hidden="true"><span></span></div>';
+ dialog.innerHTML='<div class="tour-top"><span class="tour-brand">pocket helper.</span><span class="tour-position"></span></div><div class="tour-scene"></div><div class="tour-controls"><button type="button" class="tour-skip" autofocus>Skip intro →</button></div><div class="tour-track" aria-hidden="true"><span></span></div>';
  const prior=document.activeElement,overflow=document.documentElement.style.overflow;
- let index=-1,elapsed=0,last=performance.now(),frame=0,paused=!!motion?.matches,closed=false;
+ let index=-1,elapsed=0,last=performance.now(),frame=0,paused=false,closed=false;
  const total=scenes.reduce((sum,s)=>sum+s[3],0),sceneHost=dialog.querySelector('.tour-scene');
  function node(tag,text,cls){const el=document.createElement(tag);el.textContent=tr(text);if(cls)el.className=cls;return el;}
  function render(i){index=i;const [eyebrow,title,items,,kind]=scenes[i];sceneHost.replaceChildren();sceneHost.className='tour-scene tour-'+kind;sceneHost.append(node('p',eyebrow,'tour-eyebrow'),node('h2',title,'tour-heading'));
@@ -38,12 +38,10 @@ function open(manual=false){
  dialog.querySelector('.tour-position').textContent=(i+1)+' / '+scenes.length;sceneHost.scrollTop=0;
  }
  function close(){if(closed)return;closed=true;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',close);motion?.removeEventListener?.('change',motionChange);if(dialog.open)dialog.close();dialog.remove();document.documentElement.style.overflow=overflow;active=null;opening=false;if(prior?.isConnected)prior.focus({preventScroll:true});window.dispatchEvent(new Event('ph-tour-closed'));}
- function updatePause(){dialog.classList.toggle('tour-paused',paused||document.hidden);dialog.querySelector('.tour-pause').textContent=tr(paused?'Play':'Pause');}
+ function updatePause(){dialog.classList.toggle('tour-paused',paused||document.hidden);}
  function tick(now){if(closed)return;if(!paused&&!document.hidden)elapsed+=(now-last)/1000;last=now;if(elapsed>=total){close();return;}let end=0;const next=scenes.findIndex(s=>{end+=s[3];return elapsed<end;});if(next!==index)render(next);dialog.querySelector('.tour-track span').style.transform='scaleX('+Math.min(elapsed/total,1)+')';if(!paused&&!document.hidden)frame=requestAnimationFrame(tick);}
  function visibility(){cancelAnimationFrame(frame);last=performance.now();updatePause();if(!document.hidden&&!paused)frame=requestAnimationFrame(tick);}
- function motionChange(e){if(e.matches){paused=true;visibility();}}
- dialog.querySelector('.tour-pause').onclick=()=>{paused=!paused;visibility();};
- dialog.querySelector('.tour-next').onclick=()=>{elapsed=scenes.slice(0,index+1).reduce((sum,s)=>sum+s[3],0);cancelAnimationFrame(frame);last=performance.now();tick(last);};
+ function motionChange(e){if(e.matches)close();}
  dialog.querySelector('.tour-skip').onclick=close;
  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('close',close);
  try{document.body.append(dialog);render(0);dialog.showModal();active=dialog;opening=false;remember();document.documentElement.style.overflow='hidden';dialog.querySelector('.tour-skip').focus({preventScroll:true});document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',close);motion?.addEventListener?.('change',motionChange);updatePause();last=performance.now();if(!paused)frame=requestAnimationFrame(tick);}catch{close();}
