@@ -1,0 +1,12 @@
+import {JSDOM} from 'jsdom';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const dom=new JSDOM(readFileSync('study-tools.html','utf8'),{url:'https://example.org/study-tools.html',runScripts:'outside-only'}),w=dom.window,d=w.document;
+w.confirm=()=>true;w.eval(readFileSync('assets/study-tools.js','utf8'));
+const submit=(id,values)=>{const f=d.querySelector(id);for(const [k,v] of Object.entries(values))f.elements[k].value=v;f.dispatchEvent(new w.Event('submit',{cancelable:true}));};
+submit('#task-form',{title:'Exam',date:'2027-01-01T10:00',kind:'Exam'});assert.match(d.querySelector('#task-list').textContent,/Exam/);d.querySelector('#task-list button').click();assert.ok(d.querySelector('.study-item.done'));
+submit('#card-form',{subject:'Math',question:'2+2?',answer:'4'});d.querySelector('#reveal').click();assert.match(d.querySelector('#review').textContent,/4/);d.querySelector('#known').click();let saved=JSON.parse(w.localStorage.getItem('ph-study-desk-v1'));assert.equal(saved.cards[0].level,1);assert.ok(saved.cards[0].due>Date.now());
+submit('#note-form',{subject:'English',title:'<img src=x>',body:'<script>bad()</script>'});assert.equal(d.querySelector('#note-list img'),null);assert.equal(d.querySelector('#note-list script'),null);d.querySelector('#note-list button').click();submit('#note-form',{subject:'English',title:'Updated',body:'Good'});saved=JSON.parse(w.localStorage.getItem('ph-study-desk-v1'));assert.equal(saved.notes.length,1);assert.equal(saved.notes[0].title,'Updated');
+submit('#outline-form',{topic:'Management',style:'academic'});assert.match(d.querySelector('#outline-text').value,/Management/);assert.match(d.querySelector('#outline-text').value,/8. References/);
+d.querySelector('#timer-start').click();assert.equal(d.querySelector('#timer-start').textContent,'Pause');d.querySelector('#timer-start').click();assert.equal(d.querySelector('#timer-start').textContent,'Start');d.querySelector('#timer-switch').click();assert.equal(d.querySelector('#timer-clock').textContent,'05:00');
+dom.window.close();console.log('✓ Study desk: planner completion, spaced repetition, safe notes/editing, outline and timer controls');
