@@ -303,3 +303,8 @@ Pocket Helper, এক tap দূরে।|Pocket Helper, one tap away.|Pocket He
 Home screen-এ রাখো, app-এর মতো খোলো।|Add to your home screen and open it like an app.|Home screen-এ রাখো, app-এর মতো খোলো।|होम स्क्रीन पर जोड़ें और ऐप की तरह खोलें।|ہوم اسکرین پر شامل کریں اور ایپ کی طرح کھولیں۔
 পরে করব|Maybe later|পরে করব|बाद में|بعد میں
 `;
+window.PH_LANGUAGE_ROWS += `
+A little help for your everyday work.|প্রতিদিনের কাজে একটু সাহায্য।|रोज़मर्रा के काम में थोड़ी मदद।|روزمرہ کے کاموں میں تھوڑی مدد۔
+Opening your workspace…|আপনার workspace খুলছে…|आपका workspace खुल रहा है…|آپ کا workspace کھل رہا ہے…
+Skip intro →|বাদ দিন →|छोड़ें →|چھوڑیں →
+`;
