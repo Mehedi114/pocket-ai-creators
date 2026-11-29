@@ -40,3 +40,18 @@ assert.match(d.querySelector('#creator').textContent,/ব্যবস্থা�
 assert.ok(d.querySelector('#creator a[href="mailto:mdmahedulislammehedi@gmail.com"]'));
 const whatsapp=d.querySelector('#creator a[href="https://wa.me/8801932211123"]');assert.ok(whatsapp);assert.equal(whatsapp.target,'_blank');assert.ok(whatsapp.rel.includes('noopener'));
 w.PHLanguage.disconnect();w.close();console.log('✓ Helper home: links, search in Bengali, category filters, language switch and persistence');
+
+// Category links are usable before JS and cover the entire practical catalog.
+{
+ const page=new JSDOM(readFileSync('index.html','utf8'),{runScripts:'outside-only'}),doc=page.window.document;
+ page.window.eval(readFileSync('assets/tool-catalog.js','utf8'));
+ assert.equal(doc.querySelectorAll('.category-box').length,8);
+ const links=[...doc.querySelectorAll('.category-box a')].map(a=>a.getAttribute('href'));
+ for(const tool of page.window.POCKET_TOOL_CATALOG.filter(t=>!t.isAI))assert.ok(links.includes(tool.href),'Category missing '+tool.name);
+ for(const id of ['planner','cards','focus','notes','outline'])assert.ok(links.includes('/study-tools.html#'+id));
+ assert.ok(links.includes('/listen.html'));
+ assert.ok(doc.querySelector('#tool-categories').compareDocumentPosition(doc.querySelector('#helper-services'))&4);
+ for(const href of links){const [path,hash]=href.split('#');assert.ok(existsSync(path.slice(1)));if(hash&&path==='/study-tools.html'){const target=new JSDOM(readFileSync(path.slice(1),'utf8'));assert.ok(target.window.document.getElementById(hash));target.window.close();}}
+ assert.match(readFileSync('assets/helper-home.css','utf8'),/@keyframes category-glow/);
+ page.window.close();console.log('✓ Category directory: all practical tools, study links and audio visible without JavaScript');
+}
