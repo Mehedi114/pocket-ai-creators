@@ -73,8 +73,8 @@ w.PHLanguage.disconnect();w.close();console.log('✓ Helper home: links, search 
  win.HTMLDialogElement.prototype.showModal=function(){this.open=true;};win.HTMLDialogElement.prototype.close=function(){this.open=false;};
  for(const file of ['tool-catalog','helper-home'])win.eval(readFileSync('assets/'+file+'.js','utf8'));
  assert.equal(doc.querySelectorAll('.category-box>ul[hidden]').length,8);
- doc.querySelector('[data-category-open="study"]').click();assert.equal(doc.querySelector('#category-dialog').open,true);assert.equal(doc.querySelectorAll('#category-dialog-links a').length,7);
+ doc.querySelector('[data-category-open="study"]').click();assert.equal(doc.querySelector('#category-dialog').open,true);assert.equal(doc.querySelectorAll('#category-dialog-links a').length,8);
  doc.querySelector('#category-close').click();assert.equal(doc.querySelector('#category-dialog').open,false);
- doc.querySelector('[data-category-open="photo"]').click();assert.equal(doc.querySelectorAll('#category-dialog-links a').length,3);
+ doc.querySelector('[data-category-open="photo"]').click();assert.equal(doc.querySelectorAll('#category-dialog-links a').length,4);
  page.window.close();console.log('✓ Compact categories: hidden lists, correct dialog links, close and category switching');
 }
