@@ -92,3 +92,17 @@ body #ph-intro::backdrop{background:#0b172b!important}
 body #ph-intro :is(.ph-blob,.ph-chip,.ph-tag,.ph-skip){background:#203c62!important;color:#c4e0ff!important;border-color:#557fae!important}
 body #ph-intro .ph-word i{color:#7ebaff!important}
 body #ph-intro .ph-ripple{border-color:#7ebaff!important}
+/* Remaining guide hub and offline surfaces. */
+body .seo-hub-grid>a,body.offline-page main a{background:linear-gradient(135deg,#1b3454,#12233b)!important;color:#dcecff!important;border-color:#42648a!important}
+body :is(.seo-hub-grid h3,.seo-tool-hero h1,.seo-tool-columns h2,.seo-hub-group h2){color:#eff6ff!important}
+body :is(.seo-tool-columns p,.seo-related a,.seo-example p,.seo-faq p,.seo-hub-grid p,.seo-tool-hero p){color:#b5cbe6!important}
+body :is(.seo-hub-grid span,.tool-seo-help a,.seo-steps li>span){color:#9dccff!important}
+body :is(.seo-related,.seo-related>a,.seo-faq details){border-color:#304d70!important}
+/* Studio has a separate token system: align it without changing its access gate. */
+:root{--void:#07101e;--base:#0b1729;--panel:#102139;--panel2:#172d49;--raise:#203b5d;--edge:#263d59;--edge2:#3a5b83;--bone:#f0f6ff;--text:#dceaff;--dim:#a1b9d7;--faint:#89a4c5;--gold:#9bcbff;--gold2:#75a6df;--rose:#b0baff}
+/* Assignment paper is an explicit exception in both live preview and printing. */
+body .cover-paper,body .cover-paper canvas{background:#fff!important;color:#142238!important;color-scheme:light}
+@media print{
+ html body{background:#fff!important;color:#111!important;color-scheme:light}
+ body .cover-workspace,body .cover-preview,body .cover-paper,body .cover-paper canvas{background:#fff!important;color:#111!important;box-shadow:none!important;border:0!important}
+}
