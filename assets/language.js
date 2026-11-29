@@ -9,8 +9,9 @@
   const parts=line.split('|');if(parts.length===5){const original=parts.shift();extraAliases[original]=parts[0];}if(parts.length!==4)continue;
   rows.set(parts[0],parts);
  }
+ for(const [english,parts] of rows){if(parts[1]!==english&&!rows.has(parts[1])&&!extraAliases[parts[1]])extraAliases[parts[1]]=english;}
  const aliases={'শুনে শিখি':'Listen','All / সব':'All','Everyday / দৈনন্দিন':'Everyday','Files / ফাইল':'Files','Money / হিসাব':'Money','Writing / লেখা':'Writing','No matching helpers. Try PDF, QR or loan / অন্য নামে খুঁজে দেখুন।':'No matching helpers. Try PDF, QR or loan.'};
- const protectedSelector='script,style,noscript,textarea,pre,code,[contenteditable],[translate="no"],.notranslate,.logo,#tool-result,#utility-result,#advanced-result,#utility-output,#advanced-output,#output,.prose,#blog-article,.blog-card h2,.blog-card p,.blog-card small,.episode-card h3,.episode-card p,.episode-meta,#playing-title,#playing-description,#source-notes,#episode-transcript,#episode-notes,#pdf-file-list';
+ const protectedSelector='#cv-paper,#review,#note-list,#task-list,#card-list,#outline-text,script,style,noscript,textarea,pre,code,[contenteditable],[translate="no"],.notranslate,.logo,#tool-result,#utility-result,#advanced-result,#utility-output,#advanced-output,#output,.prose,#blog-article,.blog-card h2,.blog-card p,.blog-card small,.episode-card h3,.episode-card p,.episode-meta,#playing-title,#playing-description,#source-notes,#episode-transcript,#episode-notes,#pdf-file-list';
  let language='en';try{const saved=localStorage.getItem('pocket_helper_language');if(supported.includes(saved))language=saved;}catch{}
  const sources=new WeakMap(),attributes=new WeakMap();let observer;
  function t(text){const key=extraAliases[text]||aliases[text]||text;return rows.get(key)?.[supported.indexOf(language)]||key;}

@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.join(root,'public');
 const files=[
- 'offline.html','assignment-cover.html','remove-background.html','face-retouch.html','photo-desk.html','index.html','admin.html','blog.html','listen.html','studio.html','everyday-tools.html','creator-tools.html',
+ 'photo-resizer.html','cv-builder.html','study-tools.html','offline.html','assignment-cover.html','remove-background.html','face-retouch.html','photo-desk.html','index.html','admin.html','blog.html','listen.html','studio.html','everyday-tools.html','creator-tools.html',
  'adsterra-banner.html','site.css','site.js','site-config.js','privacy-controls.js',
  'research.js','sw.js','manifest.webmanifest','robots.txt','sitemap.xml',
  'tools/everyday.css','tools/seo.css',
@@ -35,14 +35,14 @@ for(const file of files){const dest=path.join(output,file);await mkdir(path.dirn
 for(const file of files.filter(f=>f.endsWith('.html')&&!['admin.html','offline.html','adsterra-banner.html','index.html'].includes(f))){
  const target=path.join(output,file);let html=await readFile(target,'utf8');
  if(!html.includes('rel="manifest"'))html=html.replace('</head>','<link rel="manifest" href="/manifest.webmanifest"></head>');
- html=html.replace('</head>','<link rel="stylesheet" href="/assets/pwa-install.css?v=2-reminder"><script src="/assets/pwa-install.js?v=2-reminder" defer></script><link rel="stylesheet" href="/assets/language.css?v=2-bengali-script"><script src="/assets/language-data.js?v=4-discovery" defer></script><script src="/assets/language.js?v=2-bengali-script" defer></script><script src="/assets/ui-motion.js?v=1" defer></script></head>');
+ html=html.replace('</head>','<link rel="stylesheet" href="/assets/pwa-install.css?v=3-overlay"><script src="/assets/pwa-install.js?v=3-overlay" defer></script><link rel="stylesheet" href="/assets/language.css?v=2-bengali-script"><script src="/assets/language-data.js?v=5-ui-fixes" defer></script><script src="/assets/language.js?v=3-ui-fixes" defer></script><script src="/assets/ui-motion.js?v=2-mobile" defer></script></head>');
  await writeFile(target,html);
 }
 // Ship the homepage's complete styling with its HTML. A failed secondary CSS
 // request must not turn the service directory into an unstyled wall of links.
 // Source CSS remains shared/editable; only the exported homepage is transformed.
 let homepage=await readFile(path.join(output,'index.html'),'utf8');
-for(const file of ['site.css','assets/helper-home.css','assets/helper-intro.css','assets/language.css','assets/pwa-install.css']){
+for(const file of ['site.css','assets/helper-home.css','assets/helper-intro.css','assets/tools-explainer.css','assets/language.css','assets/pwa-install.css']){
  const css=await readFile(path.join(root,file),'utf8');
  if(/<\/style/i.test(css))throw new Error('Unsafe inline stylesheet: '+file);
  const links=homepage.match(/<link\b[^>]*>/g)||[];
@@ -51,4 +51,11 @@ for(const file of ['site.css','assets/helper-home.css','assets/helper-intro.css'
  homepage=homepage.replace(link,()=>'<style data-home-style="'+file+'">'+css+'</style>');
 }
 await writeFile(path.join(output,'index.html'),homepage);
+// Shared Blue Night theme. Keep the ad vendor frame and output canvases untouched.
+const colourTheme=await readFile(path.join(root,'assets/blue-night.css'),'utf8');
+for(const file of files.filter(f=>f.endsWith('.html')&&f!=='adsterra-banner.html')){
+ const target=path.join(output,file);let html=await readFile(target,'utf8');
+ html=html.replace('</head>','<style data-colour-trial="blue-night">'+colourTheme+'</style></head>');
+ await writeFile(target,html);
+}
 console.log(`Exported ${files.length} browser files to public/. API code, tests, build sources and environment files are excluded.`);

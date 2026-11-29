@@ -1,0 +1,122 @@
+/* Blue Night colour trial. UI only: canvases, photos and printed covers stay untouched. */
+:root{color-scheme:dark;--bg:#080f1e;--ink:#eef5ff;--muted:#a6b7d0;--orange:#69a7ff;--green:#69a7ff;--line:#263b58;--cms-green:#69a7ff;--cms-ink:#eef5ff;--cms-muted:#a6b7d0;--cms-line:#263b58}
+html body{--bg:#080f1e;--ink:#eef5ff;--muted:#a6b7d0;--orange:#69a7ff;--green:#69a7ff;--line:#263b58;background:radial-gradient(ellipse at 6% 0%,#183c6a80,transparent 38%),radial-gradient(ellipse at 100% 18%,#243b723f,transparent 40%),linear-gradient(155deg,#0d192c,#070d18 70%)!important;color:#eef5ff!important;min-height:100vh}
+body :is(.header,.listen-header,.blog-header,footer,.listen-footer,.blog-footer){border-color:#263b58!important}
+body :is(.logo,.logo-ai,.cms-brand,.header nav a,.header .menu-toggle){color:#edf5ff!important}
+body .logo-mark{background:linear-gradient(140deg,#4b9cff,#2450b8)!important;color:white!important;box-shadow:0 4px 14px #006aff2a}
+body :is(.eyebrow,.helper-greeting .eyebrow,.sidebar-caption,.episode-meta,.fine,.muted,.hint,.subnote,.cover-hint,.editor-footnote,.edit-hint,.helper-scope,#helper-count,.tool-orbit-top,.helper-trust){color:#a9bdd9!important}
+body :is(.helper-section-heading h2,.section-top h2,.cover-heading h1,.editor-heading h1,.desk-heading h1,.listen-hero h1,.blog-hero h1){color:#f0f6ff!important}
+body :is(.helper-hero,.welcome-card,.login-story,.helper-audio-promo){background:radial-gradient(ellipse at 95% 5%,#3777c785,transparent 60%),linear-gradient(115deg,#102640,#173b66 55%,#273c69)!important;border:1px solid #4975a15e!important;box-shadow:inset 0 1px 0 #b0d3ff20,0 18px 40px #0003!important;color:#f0f6ff!important}
+body .helper-hero h1{color:#f0f6ff!important}
+body :is(.helper-card,.tool-card,.service-card,.resource-card,.article-card,.episode-card,.blog-card,.login-card,.entry-row,.stats-grid>div,.stats-grid>article,.desk-controls,.desk-preview,.cover-form,.cover-preview,.editor-panel,.editor-preview,.audio-player,.local-preview,.episode-notes,.editorial-note,.learning-note,.contact-form,.inquiry-form,.step,.faq-item,.utility-panel,.utility-workspace,.result-panel){background:linear-gradient(145deg,#15263d,#101b2c)!important;border-color:#2b405d!important;color:#e8f1ff!important;box-shadow:inset 0 1px 0 #b4d2ff09,0 7px 22px #0002!important}
+body :is(.helper-card h3,.tool-card h3,.service-content h3,.episode-card h3,.blog-card h3,.entry-info h3,.stats-grid strong,.stats-grid b){color:#f0f6ff!important}
+body :is(.helper-card p,.tool-card p,.service-content p,.episode-card p,.blog-card p,.section-top p,.helper-hero p,.contact p,.cover-heading p,.desk-heading p,.listen-hero p,.entry-info p,.welcome-card p,.login-story p,.learning-note p,.editorial-note p,.tool-seo-help p,.tool-seo-help li){color:#afc1d9!important}
+body :is(.helper-card-action,.text-link,.tool-guide-link,.cover-badge,.local-badge,.count-pill){color:#a6cfff!important}
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea){background:#0b1628!important;color:#e4efff!important;border-color:#314c70!important;accent-color:#68aaff}
+body input::placeholder,body textarea::placeholder{color:#8ca4c3!important}
+body :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:#69a7ff}
+body :is(.helper-search,.language-control,.ph-language-control,.library-filters,.list-toolbar,.format-toolbar,.editor-meta,.attachment,.preview-toolbar,.cover-preview-top,.preview-heading,.editor-actions){background:#101e32!important;border-color:#2b405d!important;color:#c8d9ee!important}
+body :is(.helper-search input,.helper-search kbd){background:transparent!important;color:#d2e3fa!important}
+body :is(.button.primary,.button.dark,.primary-btn,.upload-button,.helper-hero .button){background:linear-gradient(135deg,#3d8df3,#245ac7)!important;color:#fff!important;border-color:#619ef055!important;box-shadow:inset 0 1px 0 #d6e8ff30,0 4px 0 #112f71,0 8px 18px #0003!important}
+body :is(.button.outline,.secondary-btn,.quiet-btn,.cover-quiet,.quiet,.helper-shortcuts>a,.header-cta,.creator-login-link){background:#192e49!important;color:#c4ddff!important;border-color:#355779!important}
+body :is(.helper-shortcuts,.announcement,.ad-wrap,.supporter-card){background:linear-gradient(120deg,#12243b,#1b3050)!important;color:#cbdcf3!important;border-color:#2c4565!important}
+body :is(.helper-tabs button,.filter-btn,.tab-btn,.badge,.nav-mini){background:#15263c!important;color:#b4cae7!important;border-color:#304865!important}
+body :is(.helper-tabs button[aria-pressed=true],.filter-btn.active,.tab-btn.active,.cms-sidebar nav .selected){background:#285cb1!important;color:#fff!important;border-color:#628bc6!important}
+body :is(.helper-card-icon,.tool-icon,.tool-orbit-icon){background:linear-gradient(140deg,#385f92,#172d4d)!important;color:#b7d9ff!important;border-color:#789bcd55!important;box-shadow:inset 1px 2px 2px #b3d4ff20,0 5px 0 #0a172c,0 11px 16px #0005!important}
+body .tool-orbit-item{color:#b9cce6!important}
+body :is(.helper-bottom-nav,.cms-sidebar){background:#0c182aee!important;border-color:#2b405d!important;color:#a9c6e9!important;backdrop-filter:blur(16px)}
+body .helper-bottom-nav a{color:#afc9e9!important}
+body .helper-bottom-nav a:first-child span{background:#203c63!important;border-color:#41638c!important;color:#cbe3ff!important}
+body :is(dialog,.privacy-notice,#floating-ad-preferences,.pwa-reminder,.pwa-install-dialog){background:#122139!important;color:#e8f1ff!important;border-color:#365272!important;box-shadow:0 15px 50px #0005!important}
+body dialog::backdrop{background:#020713b3}
+body :is(.privacy-notice p,dialog p,dialog label,dialog h2,dialog h3,.pwa-reminder p){color:#d0def1!important}
+body :is(a,button,input,select,textarea):focus-visible{outline-color:#8fc6ff!important}
+body :is(.helper-card,.tool-card,.blog-card):hover{border-color:#639ce5!important;box-shadow:0 12px 28px #0004!important}
+body .tool-seo-help{background:#102039!important;color:#ccdcf0!important;border-color:#304762!important}
+body .cover-paper{background:#fff!important;color-scheme:light}
+@media(max-width:760px){body .header nav{background:#101e32!important;border-color:#2b405d!important}}
+@media print{html body{background:#fff!important;color:#111!important;color-scheme:light}}
+/* Inner navigation, workspaces and generated result surfaces. */
+body :is(.workspace,.workspace-top,.workspace-body,.workspace-foot,.workspace-heading,.utility-result,.stats-panel,.quick-start,.directory-sidebar,.empty-tools,.thumbnail-card,.result-card,.result-placeholder,.seo-example,.seo-tool-aside,.blog-hero,#blog-article,.editor-upload,.editor-upload.dragging,.edit-section,.export-section,.upload-label,.desk-controls fieldset,.cover-form fieldset,.editor-main,.cms-main .editor-meta,.cms-page .stats-grid>*,.prose,.resource,.step-card,.contact-box,.contact-card,.faq,.lock-card){background:linear-gradient(135deg,#162940,#101d31)!important;color:#e5efff!important;border-color:#2d4666!important;box-shadow:inset 0 1px 0 #b4d2ff09,0 6px 20px #0002!important}
+body :is(.quick-start>a,.directory-search,.search,.view-switch,.view-switch button,.desk-controls button,.format-toolbar button,.audio-file-label,.editor-step>span,.category-count,.tool-group-heading h3 span,.sample-chips span,.sample-chips button,.sample-input,.sample-generate,.badge,.local-badge,.cover-badge,.entry-icon,.status-badge,.attachment button,.copy-btn,.availability,.privacy-customize,#ad-preferences,#footer-ad-preferences,.popunder-choice,.consent-actions .button.outline){background:#1b3250!important;color:#c7dfff!important;border-color:#3c5d83!important}
+body :is(.filters button,.tabs button,.tool-toolbar button){background:#14253d!important;border-color:#30496b!important;color:#c0d5f0!important}
+body :is(.filters button.active,.tabs button.active,.view-switch button.active,.desk-controls button[aria-pressed=true]){background:linear-gradient(130deg,#357bd5,#244e96)!important;color:#fff!important;border-color:#74adf4!important}
+body :is(.utility-result pre,#tool-result,#advanced-result,#advanced-note,.transcript-text,dialog pre,dialog .result-card,.workspace pre,.prose pre,.seo-example pre){background:#0a1527!important;color:#d7e8ff!important;border-color:#30496b!important}
+body :is(.directory-sidebar p,.sidebar-note p,.workspace p,.workspace-heading p,.utility-result p,.result-placeholder strong,.result-placeholder p,.editor-step,.local-note,.local-note strong,.editor-upload p,.preview-toolbar,.cover-preview-top,.preview-heading,.cover-form legend,.desk-controls legend,.seo-tool-columns p,.seo-tool-aside p,.seo-steps li,.blog-card small,.blog-card span,.blog-hero p,#blog-article>small,.cms-page label,.cms-page .fine,.cms-sidebar nav button,.sidebar-bottom a,.format-toolbar button,.episode-notes p,.episode-notes li,.resource p,.resource-note,.step-card p,.contact-box p,.contact-card p,.faq p,.footer-bottom){color:#b3c8e4!important}
+body :is(.workspace h1,.workspace h2,.workspace h3,.workspace-heading h2,.quick-start strong,.tool-group-heading h3,.result-placeholder strong,.editor-upload h2,.cover-form legend,.blog-card h2,.blog-hero h1,#blog-article h1,#blog-article h2,.seo-tool-aside h2,.seo-example h2,.cms-page h1,.cms-page h2,.cms-page h3,.episode-notes h3,.resource h3,.resource h2,.step-card h3,.contact-box h3,.contact-card h3){color:#eff6ff!important}
+body :is(.cms-page .login-art,.cms-page .welcome-card,.listen-art){background:radial-gradient(ellipse at top right,#385c984d,transparent 65%),linear-gradient(135deg,#152b48,#213e65)!important;color:#b9d7ff!important;border-color:#365476!important}
+body :is(.player-top,.player-actions,.player-privacy,.sidebar-bottom,.sidebar-note,.tool-card-bottom,.workspace-heading,.local-note,.editor-actions,.cover-downloads,.edit-section,.seo-steps li,.utility-directory,.utility-notes details){border-color:#2d4666!important}
+body :is(.pwa-install-card,.pwa-install-steps,.pwa-reminder-actions button){background:#1b3250!important;color:#deecff!important;border-color:#3c5d83!important}
+body dialog :is(input,textarea,select){background:#0b1628!important;color:#e4efff!important}
+body dialog :is(legend,label,small,li){color:#c8daf2!important}
+/* Preserve content pixels, checkerboard transparency and white A4/QR output. */
+body #qr-preview{background:#fff!important;color:#142238!important;color-scheme:light}
+/* Creator credit and both site-owned install surfaces. */
+body .helper-creator{
+ background:radial-gradient(ellipse at 100% 0%,#315a9345,transparent 65%),linear-gradient(125deg,#12243c,#172e4c)!important;
+ border:1px solid #385778!important;box-shadow:inset 0 1px 0 #b4d2ff15,0 12px 32px #0003!important;
+}
+body .helper-creator h2{color:#f0f6ff!important}
+body .helper-creator p,body .helper-creator small{color:#b7cbe5!important}
+body .helper-creator .creator-role,body .helper-creator .eyebrow{color:#91c5ff!important}
+body .helper-creator img{border:3px solid #6d96c466!important;box-shadow:0 5px 0 #0b192d,0 12px 25px #0004!important}
+body .creator-contact-links .text-link{background:#1b3452;border:1px solid #3b5a7e;border-radius:12px;padding:11px 15px}
+body .creator-contact-links .text-link>span{color:#bbddff!important}
+body .creator-contact-links .text-link:hover{background:#24466e;border-color:#7aa5df}
+body :is(.pwa-install-reminder,.pwa-install-dialog){
+ background:radial-gradient(ellipse at top right,#31598d55,transparent 70%),linear-gradient(140deg,#172c47,#0e1c30)!important;
+ border:1px solid #4c719b!important;color:#edf5ff!important;box-shadow:inset 0 1px 0 #c9e1ff18,0 18px 48px #0007!important;
+}
+body .pwa-install-reminder strong,body .pwa-install-dialog h2{color:#f0f6ff!important}
+body .pwa-install-reminder p,body .pwa-install-dialog p{color:#b8cee9!important}
+body .pwa-actions button,body .pwa-reminder-actions button{background:#203958!important;color:#d8e9ff!important;border:1px solid #47678e!important}
+body .pwa-install-button,body #pwa-confirm,body .pwa-reminder-actions [data-install]{
+ background:linear-gradient(135deg,#3c8bf0,#265bc5)!important;color:white!important;border:1px solid #74adf477!important;
+ box-shadow:inset 0 1px 0 #d6e8ff30,0 4px 12px #0003!important;
+}
+body .pwa-install-dialog::backdrop{background:#020713b3}
+/* Audited legacy surfaces: homepage sections, audio player, upload helpers and ad diagnostics. */
+body :is(#how,#ad-slot,.ad-diagnostics,.listen-hero,#episode-empty,#photo-empty,.desk-warning){background:linear-gradient(135deg,#172b46,#102036)!important;color:#dceaff!important;border-color:#355272!important;box-shadow:inset 0 1px 0 #abcfff10,0 8px 24px #0002!important}
+body :is(#how h2,#how h3,.listen-hero h1,.episode-empty h3,.desk-warning strong){color:#f0f6ff!important}
+body :is(.ad-diagnostics p,.ad-diagnostics li,.ad-diagnostics summary,.ad-diagnostics strong,.ad-wrap p,#ad-slot p,#ad-slot span,#how p,.listen-hero p,.episode-empty p,.episode-card small,.audio-player>p,.audio-player #audio-status,.local-preview p,.editorial-note p,.editorial-note li,.desk-warning p,.cover-preview-top span,.cms-page [role=status],.cms-page .editor-heading,.editor-main small,#media-panel>p,.prose blockquote){color:#b8cee9!important}
+body :is(.count-pill,#episode-count,.upload-icon,.player-actions button,.player-top button,.dialog-close,.audio-promo-icon){background:linear-gradient(135deg,#254871,#183151)!important;color:#cee5ff!important;border-color:#4a709c!important;box-shadow:0 4px 10px #0002!important}
+body :is(input[type=range],input[type=color]){background:#152b46!important;color:#cce1ff!important;border-color:#3a5c82!important}
+body .cms-page input[type=checkbox],body.cms-page input[type=checkbox]{background:#142942!important;color:#d6e8ff!important;border-color:#456b98!important;accent-color:#69a7ff}
+/* CSS illustrations are UI; original photography and editable canvas pixels are not recoloured. */
+body :is(.service-art,.resource-visual,.mock-browser,.browser-bar,.mock-page,.brand-sticker,.content-poster,.play-sticker,.house-note){background:linear-gradient(140deg,#203d64,#14253e)!important;color:#c3dfff!important;border-color:#46688e!important}
+body :is(.resource-visual span,.resource-visual strong,.mock-page small,.mock-page strong,.mock-page i,.browser-bar span,.content-poster small,.content-poster strong,.content-poster span,.brand-circle,.brand-sticker,.content-star,.color-dots){color:#b6d8ff!important}
+body .mock-shapes b{background:#3b6596!important}
+body .audio-promo-icon{border-color:#3d658f!important}
+body #ph-intro{background:radial-gradient(ellipse at 20% 0%,#25477a,#0b172b 65%)!important;color:#e4f0ff!important}
+body #ph-intro::backdrop{background:#0b172b!important}
+body #ph-intro :is(.ph-blob,.ph-chip,.ph-tag,.ph-skip){background:#203c62!important;color:#c4e0ff!important;border-color:#557fae!important}
+body #ph-intro .ph-word i{color:#7ebaff!important}
+body #ph-intro .ph-ripple{border-color:#7ebaff!important}
+/* Remaining guide hub and offline surfaces. */
+body .seo-hub-grid>a,body.offline-page main a{background:linear-gradient(135deg,#1b3454,#12233b)!important;color:#dcecff!important;border-color:#42648a!important}
+body :is(.seo-hub-grid h3,.seo-tool-hero h1,.seo-tool-columns h2,.seo-hub-group h2){color:#eff6ff!important}
+body :is(.seo-tool-columns p,.seo-related a,.seo-example p,.seo-faq p,.seo-hub-grid p,.seo-tool-hero p){color:#b5cbe6!important}
+body :is(.seo-hub-grid span,.tool-seo-help a,.seo-steps li>span){color:#9dccff!important}
+body :is(.seo-related,.seo-related>a,.seo-faq details){border-color:#304d70!important}
+/* Studio has a separate token system: align it without changing its access gate. */
+:root{--void:#07101e;--base:#0b1729;--panel:#102139;--panel2:#172d49;--raise:#203b5d;--edge:#263d59;--edge2:#3a5b83;--bone:#f0f6ff;--text:#dceaff;--dim:#a1b9d7;--faint:#89a4c5;--gold:#9bcbff;--gold2:#75a6df;--rose:#b0baff}
+/* Assignment paper is an explicit exception in both live preview and printing. */
+body .cover-paper,body .cover-paper canvas{background:#fff!important;color:#142238!important;color-scheme:light}
+@media print{
+ html body{background:#fff!important;color:#111!important;color-scheme:light}
+ body .cover-workspace,body .cover-preview,body .cover-paper,body .cover-paper canvas{background:#fff!important;color:#111!important;box-shadow:none!important;border:0!important}
+}
+/* Editor selected states must remain obvious against the global button theme. */
+body[data-editor] .view-switch button[aria-pressed=true],body[data-editor] .quiet[aria-pressed=true]{background:linear-gradient(135deg,#397ed6,#2452a1)!important;color:#fff!important;border-color:#8cbfff!important}
+body[data-editor] .editor-stage{border:1px solid #375577;box-shadow:inset 0 2px 14px #0002}
+body .desk-controls fieldset{padding:20px;border-radius:17px}
+body .desk-controls legend{padding-inline:7px;color:#b9d9ff}
+body .desk-controls label{line-height:1.8}
+body .desk-controls input[type=range]{min-height:30px;accent-color:#78b5ff}
+body .desk-controls button{min-height:44px}
+/* Avoid full-width backdrop blur and oversized shadows on touch screens. */
+@media(max-width:760px){
+ body :is(.helper-bottom-nav,.cms-sidebar){backdrop-filter:none;background:#0c182a!important}
+ body :is(.helper-card,.tool-card,.service-card,.episode-card,.blog-card){box-shadow:0 3px 10px #0002!important}
+ body .tool-orbit-icon{box-shadow:inset 0 1px 0 #b3d4ff20,0 3px 0 #0a172c!important}
+}

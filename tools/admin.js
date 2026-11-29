@@ -14,7 +14,7 @@ async function authenticate(){
  }catch(e){if(epoch!==authEpoch)return;resetUI();status('#auth-status',e.message);}
 }
 async function loadRows(){const epoch=authEpoch;const data=must(await cms.from('ph_entries').select('*').order('updated_at',{ascending:false}).limit(1000));if(!authorized||epoch!==authEpoch)return;rows=data;renderList();}
-function show(next){view=next;$('#editor-panel').hidden=true;$('#overview').hidden=next!=='dashboard';$('#content-list-panel').hidden=!['dashboard','blog','audio'].includes(next);$('#media-panel').hidden=next!=='media';$('#settings-panel').hidden=next!=='settings';$('#view-title').textContent=({dashboard:'Your creative home',blog:'Your blog posts',audio:'শুনে শিখি · Audio',media:'Media library',settings:'Account & help'})[next];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('selected',b.dataset.view===next));renderList();if(next==='media')loadMedia().catch(e=>status('#desk-status',e.message));}
+function show(next){view=next;$('#editor-panel').hidden=true;$('#overview').hidden=next!=='dashboard';$('#content-list-panel').hidden=!['dashboard','blog','audio'].includes(next);$('#media-panel').hidden=next!=='media';$('#settings-panel').hidden=next!=='settings';$('#view-title').textContent=({dashboard:'Your creative home',blog:'Your blog posts',audio:'শুনে শিখি · Audio',media:'Media library',settings:'Account & help'})[next];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('selected',b.dataset.view===next));renderList();if(next==='settings')void loadAds();if(next==='media')loadMedia().catch(e=>status('#desk-status',e.message));}
 function renderList(){
  for(const k of ['blog','audio'])$('#stat-'+k).textContent=rows.filter(r=>r.kind===k).length;
  $('#stat-draft').textContent=rows.filter(r=>r.status==='draft').length;$('#stat-published').textContent=rows.filter(r=>r.status==='published').length;
@@ -25,12 +25,16 @@ function renderList(){
 }
 function editEntry(row){current=row?structuredClone(row):{id:crypto.randomUUID(),kind:'blog',status:'draft',audio_path:null,slides_path:null,cover_path:null};dirty=false;$('#entry-form').reset();
  for(const [selector,key] of [['#entry-title','title'],['#entry-summary','summary'],['#entry-body','body'],['#entry-topic','topic'],['#week-start','week_start'],['#week-end','week_end']])$(selector).value=current[key]|| (key==='topic'?'General':'');
- $('#entry-sources').value=(current.sources||[]).map(s=>s.title+' | '+s.url).join('\n');$('#entry-reviewed').checked=!!current.reviewed;$('#entry-rights').checked=!!current.rights_confirmed;$('#audio-fields').hidden=current.kind!=='audio';
+ $('#entry-sources').value=(current.sources||[]).map(s=>s.title+' | '+s.url).join('\n');$('#entry-reviewed').checked=!!current.reviewed;$('#entry-rights').checked=!!current.rights_confirmed;$('#audio-fields').hidden=current.kind!=='audio';$('#entry-title').required=current.kind!=='audio';$('#entry-topic').required=current.kind!=='audio';$('#audio-optional-note').hidden=current.kind!=='audio';
  for(const id of ['overview','content-list-panel','media-panel','settings-panel'])$('#'+id).hidden=true;
  $('#editor-panel').hidden=false;$('#view-title').textContent=current.kind==='blog'?'Write your next story':'Create an audio episode';status('#editor-state',current.updated_at?current.status+' · Saved':'New draft');status('#editor-status','');attachments();}
 function collect(publish){
  const sources=sourcesFromText($('#entry-sources').value),data={id:current.id,kind:current.kind,title:$('#entry-title').value.trim(),summary:$('#entry-summary').value.trim(),body:$('#entry-body').value,topic:$('#entry-topic').value.trim()||'General',status:publish?'published':'draft',audio_path:current.audio_path,slides_path:current.slides_path,cover_path:current.cover_path,week_start:$('#week-start').value||null,week_end:$('#week-end').value||null,sources,reviewed:$('#entry-reviewed').checked,rights_confirmed:$('#entry-rights').checked,reviewed_by:'Md Mahedul Islam Mehedi',published_at:publish?(current.published_at||new Date().toISOString()):null};
- if(publish){if(!data.title||!data.reviewed||!data.rights_confirmed)throw new Error('Add a title, review the content and confirm publishing rights.');if(data.kind==='blog'&&!data.body.trim())throw new Error('Write your blog post before publishing.');if(data.kind==='audio'&&(!data.audio_path||!data.week_start||!data.week_end||data.week_end<data.week_start||!sources.length))throw new Error('Audio publication needs an uploaded recording, a valid week and at least one source.');}return data;
+ if(data.kind==='audio'){
+  data.title=data.title||'Untitled audio';
+  if(data.week_start&&data.week_end&&data.week_end<data.week_start)throw new Error('End date must not be before start date.');
+  if(publish&&!data.audio_path)throw new Error('Upload an audio file before publishing.');
+ }else if(publish){if(!data.title||!data.reviewed||!data.rights_confirmed)throw new Error('Add a title, review the content and confirm publishing rights.');if(!data.body.trim())throw new Error('Write your blog post before publishing.');}return data;
 }
 async function save(publish){const data=collect(publish);if(!publish&&current.status==='published'&&!confirm('Unpublish this entry and save it privately? Previously issued file links can remain usable for up to 60 seconds.')){status('#editor-status','Canceled.');return;}
  let result;if(current.updated_at){result=must(await cms.from('ph_entries').update(data).eq('id',current.id).eq('updated_at',current.updated_at).select().maybeSingle());if(!result)throw new Error('This entry changed in another session. Copy your text before reloading it.');}else result=must(await cms.from('ph_entries').insert(data).select().single());
@@ -51,3 +55,26 @@ $('#logout').onclick=async()=>{if(!canLeave())return;const result=await cms.auth
 cms.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){authEpoch++;resetUI();}if(event==='PASSWORD_RECOVERY'){view='settings';setTimeout(authenticate,0);}});
 window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue='';}});
 (async()=>{try{const {session}=must(await cms.auth.getSession());if(location.hash)history.replaceState(null,'',location.pathname);if(session){view='settings';await authenticate();}}catch(e){status('#auth-status',e.message);}})();
+
+const adFields=['enabled','banner','popunder','social'];
+let adsBusy=false;
+function lockAds(value){for(const key of adFields)$('#ads-'+key).disabled=value;$('#ads-save').disabled=value;}
+async function loadAds(){
+ if(!authorized||adsBusy)return;adsBusy=true;lockAds(true);const epoch=authEpoch;
+ status('#ads-status','Loading advertising settings…');
+ try{const data=must(await cms.from('ph_ad_settings').select('enabled,banner,popunder,social').eq('id',true).single());
+ if(!authorized||epoch!==authEpoch)return;
+ for(const key of adFields){if(typeof data[key]!=='boolean')throw new Error('Invalid advertising settings.');$('#ads-'+key).checked=data[key];}
+ lockAds(false);status('#ads-status',data.enabled?'Advertising is ON — visitor consent is still required.':'Advertising is OFF for all visitors.');
+ }catch(e){status('#ads-status','Could not load settings: '+e.message);}finally{adsBusy=false;}
+}
+$('#ads-refresh').onclick=()=>void loadAds();
+$('#ads-form').onsubmit=async e=>{
+ e.preventDefault();if(!authorized||adsBusy)return;adsBusy=true;lockAds(true);const epoch=authEpoch;
+ try{const values=Object.fromEntries(adFields.map(key=>[key,$('#ads-'+key).checked]));
+ const data=must(await cms.from('ph_ad_settings').update(values).eq('id',true).select('enabled,banner,popunder,social').single());
+ if(!authorized||epoch!==authEpoch)return;
+ if(!data)throw new Error('No settings saved. Check owner permissions.');
+ status('#ads-status','Saved. Advertising '+(data.enabled?'ON':'OFF')+'. Visitors keep their own consent choices.');
+ }catch(e){status('#ads-status','Save failed: '+e.message);}finally{adsBusy=false;if(authorized&&epoch===authEpoch)lockAds(false);}
+};

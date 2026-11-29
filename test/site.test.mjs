@@ -1,11 +1,12 @@
 import { JSDOM } from 'jsdom';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-const dom=new JSDOM(readFileSync(new URL('../index.html',import.meta.url),'utf8'),{url:'http://localhost:3000',runScripts:'outside-only'});
+const dom=new JSDOM(readFileSync(new URL('../index.html',import.meta.url),'utf8'),{url:'http://localhost:3000',runScripts:'outside-only',pretendToBeVisual:true});
 const w=dom.window,d=w.document;
 w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','')};
 w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open')};
 w.eval(readFileSync(new URL('../site-config.js',import.meta.url),'utf8'));
+w.POCKET_SITE.adLoadDelayMs=0;delete w.POCKET_SITE.adPolicy; // Policy behavior is exercised in ad-policy.test.mjs.
 w.eval(readFileSync(new URL('../assets/seo-links.js',import.meta.url),'utf8'));
 w.eval(readFileSync(new URL('../site.js',import.meta.url),'utf8'));
 w.eval(readFileSync(new URL('../privacy-controls.js',import.meta.url),'utf8'));

@@ -24,3 +24,11 @@ for(const [saved,expected,deny] of [['bn','bn',false],['ur','ur',false],['bad','
 for(const page of ['index.html','everyday-tools.html','creator-tools.html','studio.html','listen.html','blog.html','tool-guides/index.html','guides/write-better-hooks.html'])assert.match(readFileSync('public/'+page,'utf8'),/assets\/language.js/);
 for(const page of ['admin.html','adsterra-banner.html'])assert.doesNotMatch(readFileSync('public/'+page,'utf8'),/assets\/language.js/);
 console.log('✓ Shared UI languages: persistence, RTL reversal, dynamic labels, input/option/content safety and public-page export');
+{
+ const dom=new JSDOM('<header></header><h2>সব কাজ, নিজের জায়গায়।</h2><p>ছবি এডিট ও প্রিন্ট</p><div id="cv-paper">আমার নিজের লেখা</div>',{url:'https://example.org',runScripts:'outside-only'}),w=dom.window;
+ scripts.forEach(s=>w.eval(s));w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
+ assert.equal(w.document.querySelector('h2').textContent,'Every task, in its place.');assert.equal(w.document.querySelector('p').textContent,'Edit photos & print');
+ w.PHLanguage.set('bn');assert.equal(w.document.querySelector('h2').textContent,'সব কাজ, নিজের জায়গায়।');w.PHLanguage.set('en');assert.equal(w.document.querySelector('h2').textContent,'Every task, in its place.');
+ assert.equal(w.document.querySelector('#cv-paper').textContent,'আমার নিজের লেখা');const p=w.document.createElement('p');p.textContent='Pocket Helper, এক tap দূরে।';w.document.body.append(p);await new Promise(r=>setTimeout(r,0));assert.equal(p.textContent,'Pocket Helper, one tap away.');w.close();
+}
+console.log('✓ New category UI and dynamic install copy follow English/Banglish selection; CV content stays unchanged');

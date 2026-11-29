@@ -26,7 +26,7 @@ console.log('✓ Vercel output: sitemap pages, browser assets, codec, consent an
 // No external stylesheet requests are needed to render the deployed home layout.
 const home=new JSDOM(readFileSync('public/index.html','utf8'));
 assert.equal(home.window.document.querySelectorAll('link[rel="stylesheet"]').length,0);
-for(const file of ['site.css','assets/helper-home.css','assets/helper-intro.css','assets/language.css','assets/pwa-install.css']){
+for(const file of ['site.css','assets/helper-home.css','assets/helper-intro.css','assets/tools-explainer.css','assets/language.css','assets/pwa-install.css']){
  const style=[...home.window.document.querySelectorAll('style[data-home-style]')].find(el=>el.dataset.homeStyle===file);
  assert.ok(style,'Missing inline style '+file);
  assert.equal(style.textContent,readFileSync(file,'utf8'));
@@ -35,3 +35,11 @@ assert.equal(home.window.getComputedStyle(home.window.document.querySelector('.h
 assert.equal(home.window.getComputedStyle(home.window.document.querySelector('.helper-grid')).display,'grid');
 home.window.close();
 console.log('✓ Homepage styling is embedded and renders without fetching external stylesheets');
+// Every exported internal page uses the approved shared colour system.
+for(const file of walk('public').filter(f=>f.endsWith('.html'))){
+ const html=readFileSync(file,'utf8');
+ if(file.endsWith('adsterra-banner.html')){assert.ok(!html.includes('blue-night.css'));continue;}
+ assert.ok(html.includes('data-colour-trial="blue-night"'),'Missing embedded Blue Night theme: '+file);
+}
+assert.ok(existsSync('public/assets/blue-night.css'));
+console.log('✓ Blue Night theme covers exported internal pages; ad frame and content canvases stay separate');

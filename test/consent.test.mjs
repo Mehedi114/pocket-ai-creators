@@ -6,11 +6,12 @@ const code=readFileSync('privacy-controls.js','utf8');
 const embed=readFileSync('adsterra-banner.html','utf8');
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 function setup({saved=null,storageBlocked=false}={}){
- const dom=new JSDOM(html,{url:'https://example.com',runScripts:'outside-only'}),w=dom.window,d=w.document;
+ const dom=new JSDOM(html,{url:'https://example.com',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window,d=w.document;
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false};
  if(saved)w.localStorage.setItem('pocket_ad_consent',saved);
  if(storageBlocked)Object.defineProperty(w,'localStorage',{get(){throw new Error('Storage denied')}});
- w.eval(readFileSync('site-config.js','utf8'));
+ w.eval(readFileSync('site-config.js','utf8'));w.POCKET_SITE.adLoadDelayMs=0;
+ w.POCKET_SITE.adLoadDelayMs=0;delete w.POCKET_SITE.adPolicy;
  const calls=[];w.fetch=async(...args)=>{calls.push(args);return {ok:true,text:async()=>embed}};
  // Do not initialize site.js: advertising controls must survive unrelated UI failures.
  w.eval(code);

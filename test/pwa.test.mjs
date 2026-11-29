@@ -10,5 +10,7 @@ assert.match(readFileSync('public/index.html','utf8'),/assets\/pwa-install.js/);
 // Reminder is delayed, dismissible, session-limited and never steals focus.
 const reminderDOM=new JSDOM('<footer></footer>',{url:'https://pocket-helper.vercel.app',runScripts:'outside-only',pretendToBeVisual:true}),rw=reminderDOM.window;
 let delayed;rw.setTimeout=(fn,ms)=>{if(ms===12000)delayed=fn;return 1;};rw.clearTimeout=()=>{};rw.matchMedia=()=>({matches:false});rw.eval(readFileSync('assets/pwa-install.js','utf8'));
-assert.equal(rw.document.querySelector('.pwa-install-reminder'),null);delayed();assert.ok(rw.document.querySelector('.pwa-install-reminder'));assert.equal(rw.sessionStorage.getItem('ph-install-reminder-seen'),'1');rw.document.querySelector('[data-dismiss]').click();assert.equal(rw.document.querySelector('.pwa-install-reminder'),null);delayed();assert.equal(rw.document.querySelector('.pwa-install-reminder'),null);rw.close();
+assert.equal(rw.document.querySelector('.pwa-install-reminder'),null);delayed();assert.ok(rw.document.querySelector('.pwa-install-reminder'));assert.ok(rw.document.documentElement.classList.contains('install-reminder-visible'));assert.equal(rw.sessionStorage.getItem('ph-install-reminder-seen'),'1');rw.document.querySelector('[data-dismiss]').click();assert.ok(!rw.document.documentElement.classList.contains('install-reminder-visible'));assert.equal(rw.document.querySelector('.pwa-install-reminder'),null);delayed();assert.equal(rw.document.querySelector('.pwa-install-reminder'),null);rw.close();
 console.log('✓ Install reminder: 12-second delay, dismissal and once-per-session guard');
+
+assert.match(readFileSync('assets/pwa-install.css','utf8'),/\.install-reminder-visible #floating-ad-preferences\{display:none!important\}/);

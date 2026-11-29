@@ -14,7 +14,7 @@ Dashboard|Dashboard|डैशबोर्ड|ڈیش بورڈ
 Language|ভাষা|भाषा|زبان
 YOUR EVERYDAY COMPANION|প্রতিদিনের সঙ্গী|आपका रोज़मर्रा का साथी|آپ کا روزمرہ کا ساتھی
 A little help. A lighter day.|একটু সাহায্য। সহজ প্রতিদিন।|थोड़ी मदद। आसान दिन।|تھوڑی مدد۔ آسان دن۔
-Make yourself at home.|তোমার কাজের আপন ঠিকানা।|आपके काम का अपना ठिकाना।|آپ کے کام کا اپنا ٹھکانا۔
+Welcome to your virtual working office|আপনার ভার্চুয়াল কাজের অফিসে স্বাগতম|आपके वर्चुअल कार्य कार्यालय में स्वागत है|آپ کے ورچوئل ورکنگ آفس میں خوش آمدید
 Everyday calculations, documents and creative tasks. Find the right helper, all in one little home.|হিসাব, documents আর creative কাজ। প্রয়োজনের tool খুঁজে নাও এক জায়গায়।|रोज़मर्रा की गणना, दस्तावेज़ और रचनात्मक काम। सही टूल पाएँ, एक ही जगह।|روزمرہ کے حساب، دستاویزات اور تخلیقی کام۔ صحیح ٹول پائیں، ایک ہی جگہ۔
 Find your helper ↓|তোমার tool খুঁজে নাও ↓|अपना टूल खोजें ↓|اپنا ٹول تلاش کریں ↓
 Small tasks.|ছোট কাজ।|छोटे काम।|چھوٹے کام۔
@@ -255,4 +255,56 @@ window.PH_LANGUAGE_ROWS += `
 Creator Login|Creator Login|क्रिएटर लॉगिन|کریئیٹر لاگ اِن
 AI Studio|AI Studio|AI स्टूडियो|AI اسٹوڈیو
 Open AI Studio|AI Studio খোলো|AI स्टूडियो खोलें|AI اسٹوڈیو کھولیں
+`;
+
+/* New local-tool interfaces: source alias | English | Banglish | Hindi | Urdu. */
+window.PH_LANGUAGE_ROWS += `
+সব কাজ, নিজের জায়গায়।|Every task, in its place.|সব কাজ, নিজের জায়গায়।|हर काम, अपनी जगह।|ہر کام، اپنی جگہ۔
+Category থেকে tool খুলুন—খোঁজাখুঁজি ছাড়াই।|Choose a category to find your tool.|Category থেকে tool খুলুন—খোঁজাখুঁজি ছাড়াই।|श्रेणी चुनें और टूल खोलें।|زمرہ منتخب کریں اور ٹول کھولیں۔
+নাম দিয়ে খুঁজুন ↓|Search by name ↓|নাম দিয়ে খুঁজুন ↓|नाम से खोजें ↓|نام سے تلاش کریں ↓
+ছবি এডিট ও প্রিন্ট|Edit photos & print|ছবি এডিট ও প্রিন্ট|फोटो एडिट और प्रिंट|تصویر میں ترمیم اور پرنٹ
+পড়াশোনা ও নোট|Study & organize notes|পড়াশোনা ও নোট|पढ़ाई और नोट्स|مطالعہ اور نوٹس
+ফাইলের কাজ|Work with files|ফাইলের কাজ|फ़ाइलों के काम|فائلوں کے کام
+হিসাব ও ক্যালকুলেটর|Numbers & calculations|হিসাব ও ক্যালকুলেটর|हिसाब और कैलकुलेटर|حساب اور کیلکولیٹر
+প্রতিদিনের প্রয়োজন|Everyday essentials|প্রতিদিনের প্রয়োজন|रोज़मर्रा की ज़रूरतें|روزمرہ کی ضروریات
+কনটেন্ট ও মার্কেটিং|Content & marketing|কনটেন্ট ও মার্কেটিং|कंटेंट और मार्केटिंग|مواد اور مارکیٹنگ
+কোড ও ডেটা|Code & data|কোড ও ডেটা|कोड और डेटा|کوڈ اور ڈیٹا
+Local tools ও audio library সামনে রাখা হয়েছে। AI generation বর্তমানে বন্ধ।|Browse local tools and the audio library. AI generation is currently off.|Local tools ও audio library সামনে রাখা হয়েছে। AI generation বর্তমানে বন্ধ।|स्थानीय टूल और ऑडियो लाइब्रेरी देखें। AI generation अभी बंद है।|مقامی ٹولز اور آڈیو لائبریری دیکھیں۔ AI generation فی الحال بند ہے۔
+যে tool দরকার, সেটি বেছে নিন।|Choose the tool you need.|যে tool দরকার, সেটি বেছে নিন।|अपना टूल चुनें।|اپنا مطلوبہ ٹول منتخب کریں۔
+Category খুলে ☆ চাপুন—প্রিয় tools এখানে থাকবে।|Open a category and tap ☆ to save your favorites here.|Category খুলে ☆ চাপুন—প্রিয় tools এখানে থাকবে।|श्रेणी खोलें और पसंदीदा के लिए ☆ दबाएँ।|زمرہ کھولیں اور پسندیدہ کے لیے ☆ دبائیں۔
+Tool খুললে এখানে দেখা যাবে।|Tools you open will appear here.|Tool খুললে এখানে দেখা যাবে।|खोले गए टूल यहाँ दिखेंगे।|کھولے گئے ٹولز یہاں نظر آئیں گے۔
+শুনে শিখি · Audio Library|Listen · Audio Library|শুনে শিখি · Audio Library|सुनें · ऑडियो लाइब्रेरी|سنیں · آڈیو لائبریری
+পড়াশোনা, একটু গোছানো।|A little structure for your studies.|পড়াশোনা, একটু গোছানো।|पढ़ाई को थोड़ा व्यवस्थित करें।|اپنی پڑھائی کو منظم کریں۔
+ফ্রি · No AI API · এই browser-এ সংরক্ষিত · কোনো cloud sync নয়|Free · No AI API · Saved in this browser · No cloud sync|ফ্রি · No AI API · এই browser-এ সংরক্ষিত · কোনো cloud sync নয়|मुफ़्त · इस ब्राउज़र में सेव · क्लाउड सिंक नहीं|مفت · اسی براؤزر میں محفوظ · کلاؤڈ سنک نہیں
+সব tools ↗|All tools ↗|সব tools ↗|सभी टूल ↗|تمام ٹولز ↗
+Class, exam ও assignment-এর তারিখ এক জায়গায়।|Classes, exams and assignment dates in one place.|Class, exam ও assignment-এর তারিখ এক জায়গায়।|कक्षा, परीक्षा और असाइनमेंट की तारीखें एक जगह।|کلاس، امتحان اور اسائنمنٹ کی تاریخیں ایک جگہ۔
+কাজ / ক্লাস|Task / class|কাজ / ক্লাস|काम / कक्षा|کام / کلاس
+ধরন|Type|ধরন|प्रकार|قسم
+তারিখ ও সময়|Date & time|তারিখ ও সময়|तारीख और समय|تاریخ اور وقت
+উত্তর মনে করুন, তারপর মিলিয়ে দেখুন।|Recall the answer, then check it.|উত্তর মনে করুন, তারপর মিলিয়ে দেখুন।|उत्तर याद करें, फिर जाँचें।|جواب یاد کریں، پھر جانچیں۔
+প্রশ্ন|Question|প্রশ্ন|प्रश्न|سوال
+উত্তর|Answer|উত্তর|उत्तर|جواب
+সব subject|All subjects|সব subject|सभी विषय|تمام مضامین
+উত্তর দেখুন|Show answer|উত্তর দেখুন|उत्तर देखें|جواب دیکھیں
+আবার · ১ মিনিট|Again · 1 minute|আবার · ১ মিনিট|फिर से · 1 मिनट|دوبارہ · 1 منٹ
+মনে আছে ✓|Remembered ✓|মনে আছে ✓|याद है ✓|یاد ہے ✓
+এখন কোনো due card নেই। নতুন card যোগ করুন বা পরে ফিরে আসুন।|No cards due now. Add a card or return later.|এখন কোনো due card নেই। নতুন card যোগ করুন বা পরে ফিরে আসুন।|अभी कोई कार्ड बाकी नहीं। नया जोड़ें या बाद में आएँ।|ابھی کوئی کارڈ باقی نہیں۔ نیا شامل کریں یا بعد میں آئیں۔
+এখনো কোনো কাজ নেই। প্রথম কাজটি যোগ করুন।|No tasks yet. Add your first task.|এখনো কোনো কাজ নেই। প্রথম কাজটি যোগ করুন।|पहला काम जोड़ें।|اپنا پہلا کام شامل کریں۔
+কোনো note পাওয়া যায়নি।|No notes found.|কোনো note পাওয়া যায়নি।|कोई नोट नहीं मिला।|کوئی نوٹ نہیں ملا۔
+একটি ছোট লক্ষ্য বেছে নিন।|Choose one small goal.|একটি ছোট লক্ষ্য বেছে নিন।|एक छोटा लक्ष्य चुनें।|ایک چھوٹا ہدف منتخب کریں۔
+নিজের তথ্য ও verified sources যোগ করুন|Add your own information and verified sources|নিজের তথ্য ও verified sources যোগ করুন|अपनी जानकारी और सत्यापित स्रोत जोड़ें|اپنی معلومات اور تصدیق شدہ ذرائع شامل کریں
+ছবির size, প্রয়োজনমতো।|Resize your photo to fit.|ছবির size, প্রয়োজনমতো।|ज़रूरत के अनुसार फोटो का आकार बदलें।|ضرورت کے مطابق تصویر کا سائز بدلیں۔
+Target KB ও সর্বোচ্চ dimensions অনুযায়ী JPEG তৈরি করুন। কোনো server upload নেই।|Create a JPEG within your target KB and maximum dimensions. No server upload.|Target KB ও সর্বোচ্চ dimensions অনুযায়ী JPEG তৈরি করুন। কোনো server upload নেই।|लक्षित KB और आकार के अनुसार JPEG बनाएँ। सर्वर पर अपलोड नहीं।|مطلوبہ KB اور سائز میں JPEG بنائیں۔ سرور پر اپ لوڈ نہیں۔
+সর্বোচ্চ width (px)|Maximum width (px)|সর্বোচ্চ width (px)|अधिकतम चौड़ाई (px)|زیادہ سے زیادہ چوڑائی (px)
+সর্বোচ্চ height (px)|Maximum height (px)|সর্বোচ্চ height (px)|अधिकतम ऊँचाई (px)|زیادہ سے زیادہ اونچائی (px)
+একটি পরিষ্কার, professional CV।|A clean, professional CV.|একটি পরিষ্কার, professional CV।|एक साफ़, पेशेवर CV।|ایک صاف، پیشہ ورانہ CV۔
+নিজের তথ্য লিখুন, preview দেখুন, Print → Save as PDF করুন। তথ্য server-এ যাবে না।|Enter your details, preview, then Print → Save as PDF. Your data stays on this device.|নিজের তথ্য লিখুন, preview দেখুন, Print → Save as PDF করুন। তথ্য server-এ যাবে না।|जानकारी भरें, प्रीव्यू देखें और PDF में सेव करें। डेटा डिवाइस पर रहता है।|تفصیلات درج کریں، پیش منظر دیکھیں اور PDF محفوظ کریں۔ ڈیٹا آپ کے آلے پر رہتا ہے۔
+Pocket Helper, এক tap দূরে।|Pocket Helper, one tap away.|Pocket Helper, এক tap দূরে।|Pocket Helper, एक टैप दूर।|Pocket Helper، ایک ٹیپ کی دوری پر۔
+Home screen-এ রাখো, app-এর মতো খোলো।|Add to your home screen and open it like an app.|Home screen-এ রাখো, app-এর মতো খোলো।|होम स्क्रीन पर जोड़ें और ऐप की तरह खोलें।|ہوم اسکرین پر شامل کریں اور ایپ کی طرح کھولیں۔
+পরে করব|Maybe later|পরে করব|बाद में|بعد میں
+`;
+window.PH_LANGUAGE_ROWS += `
+A little help for your everyday work.|প্রতিদিনের কাজে একটু সাহায্য।|रोज़मर्रा के काम में थोड़ी मदद।|روزمرہ کے کاموں میں تھوڑی مدد۔
+Opening your workspace…|আপনার workspace খুলছে…|आपका workspace खुल रहा है…|آپ کا workspace کھل رہا ہے…
+Skip intro →|বাদ দিন →|छोड़ें →|چھوڑیں →
 `;
