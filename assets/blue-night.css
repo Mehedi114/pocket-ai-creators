@@ -75,3 +75,20 @@ body .pwa-install-button,body #pwa-confirm,body .pwa-reminder-actions [data-inst
  box-shadow:inset 0 1px 0 #d6e8ff30,0 4px 12px #0003!important;
 }
 body .pwa-install-dialog::backdrop{background:#020713b3}
+/* Audited legacy surfaces: homepage sections, audio player, upload helpers and ad diagnostics. */
+body :is(#how,#ad-slot,.ad-diagnostics,.listen-hero,#episode-empty,#photo-empty,.desk-warning){background:linear-gradient(135deg,#172b46,#102036)!important;color:#dceaff!important;border-color:#355272!important;box-shadow:inset 0 1px 0 #abcfff10,0 8px 24px #0002!important}
+body :is(#how h2,#how h3,.listen-hero h1,.episode-empty h3,.desk-warning strong){color:#f0f6ff!important}
+body :is(.ad-diagnostics p,.ad-diagnostics li,.ad-diagnostics summary,.ad-diagnostics strong,.ad-wrap p,#ad-slot p,#ad-slot span,#how p,.listen-hero p,.episode-empty p,.episode-card small,.audio-player>p,.audio-player #audio-status,.local-preview p,.editorial-note p,.editorial-note li,.desk-warning p,.cover-preview-top span,.cms-page [role=status],.cms-page .editor-heading,.editor-main small,#media-panel>p,.prose blockquote){color:#b8cee9!important}
+body :is(.count-pill,#episode-count,.upload-icon,.player-actions button,.player-top button,.dialog-close,.audio-promo-icon){background:linear-gradient(135deg,#254871,#183151)!important;color:#cee5ff!important;border-color:#4a709c!important;box-shadow:0 4px 10px #0002!important}
+body :is(input[type=range],input[type=color]){background:#152b46!important;color:#cce1ff!important;border-color:#3a5c82!important}
+body .cms-page input[type=checkbox],body.cms-page input[type=checkbox]{background:#142942!important;color:#d6e8ff!important;border-color:#456b98!important;accent-color:#69a7ff}
+/* CSS illustrations are UI; original photography and editable canvas pixels are not recoloured. */
+body :is(.service-art,.resource-visual,.mock-browser,.browser-bar,.mock-page,.brand-sticker,.content-poster,.play-sticker,.house-note){background:linear-gradient(140deg,#203d64,#14253e)!important;color:#c3dfff!important;border-color:#46688e!important}
+body :is(.resource-visual span,.resource-visual strong,.mock-page small,.mock-page strong,.mock-page i,.browser-bar span,.content-poster small,.content-poster strong,.content-poster span,.brand-circle,.brand-sticker,.content-star,.color-dots){color:#b6d8ff!important}
+body .mock-shapes b{background:#3b6596!important}
+body .audio-promo-icon{border-color:#3d658f!important}
+body #ph-intro{background:radial-gradient(ellipse at 20% 0%,#25477a,#0b172b 65%)!important;color:#e4f0ff!important}
+body #ph-intro::backdrop{background:#0b172b!important}
+body #ph-intro :is(.ph-blob,.ph-chip,.ph-tag,.ph-skip){background:#203c62!important;color:#c4e0ff!important;border-color:#557fae!important}
+body #ph-intro .ph-word i{color:#7ebaff!important}
+body #ph-intro .ph-ripple{border-color:#7ebaff!important}
