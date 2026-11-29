@@ -51,4 +51,11 @@ for(const file of ['site.css','assets/helper-home.css','assets/helper-intro.css'
  homepage=homepage.replace(link,()=>'<style data-home-style="'+file+'">'+css+'</style>');
 }
 await writeFile(path.join(output,'index.html'),homepage);
+// Shared Blue Night theme. Keep the ad vendor frame and output canvases untouched.
+const colourTheme=await readFile(path.join(root,'assets/blue-night.css'),'utf8');
+for(const file of files.filter(f=>f.endsWith('.html')&&f!=='adsterra-banner.html')){
+ const target=path.join(output,file);let html=await readFile(target,'utf8');
+ html=html.replace('</head>',(file==='index.html'?'<style data-colour-trial="blue-night">'+colourTheme+'</style>':'<link rel="stylesheet" href="/assets/blue-night.css?v=2-inner-pages">')+'</head>');
+ await writeFile(target,html);
+}
 console.log(`Exported ${files.length} browser files to public/. API code, tests, build sources and environment files are excluded.`);

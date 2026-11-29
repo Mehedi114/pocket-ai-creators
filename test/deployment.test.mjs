@@ -35,3 +35,11 @@ assert.equal(home.window.getComputedStyle(home.window.document.querySelector('.h
 assert.equal(home.window.getComputedStyle(home.window.document.querySelector('.helper-grid')).display,'grid');
 home.window.close();
 console.log('✓ Homepage styling is embedded and renders without fetching external stylesheets');
+// Every exported internal page uses the approved shared colour system.
+for(const file of walk('public').filter(f=>f.endsWith('.html'))){
+ const html=readFileSync(file,'utf8');
+ if(file.endsWith('adsterra-banner.html')){assert.ok(!html.includes('blue-night.css'));continue;}
+ assert.ok(html.includes('blue-night.css?v=2-inner-pages')||html.includes('data-colour-trial="blue-night"'),'Missing Blue Night theme: '+file);
+}
+assert.ok(existsSync('public/assets/blue-night.css'));
+console.log('✓ Blue Night theme covers exported internal pages; ad frame and content canvases stay separate');

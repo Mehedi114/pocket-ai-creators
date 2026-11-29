@@ -7,7 +7,7 @@
  * /api/* কখনো ক্যাশ হয় না — AI-এর উত্তর সবসময় তাজা থাকবে।
  */
 
-const VERSION = "pocket-helper-v15-ad-controls";
+const VERSION = "pocket-helper-v16-blue-night";
 const SHELL = `${VERSION}-shell`;
 
 const SHELL_FILES = [
@@ -69,7 +69,7 @@ self.addEventListener("fetch", event => {
     if (url.pathname.startsWith("/api/") || url.pathname === "/adsterra-banner.html") return;
 
     // Consent/config/UI code must not lag behind the live HTML after deployment.
-    if (["/site.js", "/site-config.js", "/privacy-controls.js", "/site.css", "/assets/language.js", "/assets/language-data.js", "/assets/language.css", "/assets/helper-home.js", "/assets/tool-catalog.js", "/assets/everyday-tools.bundle.js"].includes(url.pathname)) {
+    if (["/assets/blue-night.css", "/site.js", "/site-config.js", "/privacy-controls.js", "/site.css", "/assets/language.js", "/assets/language-data.js", "/assets/language.css", "/assets/helper-home.js", "/assets/tool-catalog.js", "/assets/everyday-tools.bundle.js"].includes(url.pathname)) {
         event.respondWith(fetch(request, { cache: "no-cache" }).then(response => {
             if (response.ok) {
                 const copy = response.clone();

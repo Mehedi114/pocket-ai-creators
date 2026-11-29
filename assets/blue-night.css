@@ -1,0 +1,53 @@
+/* Blue Night colour trial. UI only: canvases, photos and printed covers stay untouched. */
+:root{color-scheme:dark;--bg:#080f1e;--ink:#eef5ff;--muted:#a6b7d0;--orange:#69a7ff;--green:#69a7ff;--line:#263b58;--cms-green:#69a7ff;--cms-ink:#eef5ff;--cms-muted:#a6b7d0;--cms-line:#263b58}
+html body{--bg:#080f1e;--ink:#eef5ff;--muted:#a6b7d0;--orange:#69a7ff;--green:#69a7ff;--line:#263b58;background:radial-gradient(ellipse at 6% 0%,#183c6a80,transparent 38%),radial-gradient(ellipse at 100% 18%,#243b723f,transparent 40%),linear-gradient(155deg,#0d192c,#070d18 70%)!important;color:#eef5ff!important;min-height:100vh}
+body :is(.header,.listen-header,.blog-header,footer,.listen-footer,.blog-footer){border-color:#263b58!important}
+body :is(.logo,.logo-ai,.cms-brand,.header nav a,.header .menu-toggle){color:#edf5ff!important}
+body .logo-mark{background:linear-gradient(140deg,#4b9cff,#2450b8)!important;color:white!important;box-shadow:0 4px 14px #006aff2a}
+body :is(.eyebrow,.helper-greeting .eyebrow,.sidebar-caption,.episode-meta,.fine,.muted,.hint,.subnote,.cover-hint,.editor-footnote,.edit-hint,.helper-scope,#helper-count,.tool-orbit-top,.helper-trust){color:#a9bdd9!important}
+body :is(.helper-section-heading h2,.section-top h2,.cover-heading h1,.editor-heading h1,.desk-heading h1,.listen-hero h1,.blog-hero h1){color:#f0f6ff!important}
+body :is(.helper-hero,.welcome-card,.login-story,.helper-audio-promo){background:radial-gradient(ellipse at 95% 5%,#3777c785,transparent 60%),linear-gradient(115deg,#102640,#173b66 55%,#273c69)!important;border:1px solid #4975a15e!important;box-shadow:inset 0 1px 0 #b0d3ff20,0 18px 40px #0003!important;color:#f0f6ff!important}
+body .helper-hero h1{color:#f0f6ff!important}
+body :is(.helper-card,.tool-card,.service-card,.resource-card,.article-card,.episode-card,.blog-card,.login-card,.entry-row,.stats-grid>div,.stats-grid>article,.desk-controls,.desk-preview,.cover-form,.cover-preview,.editor-panel,.editor-preview,.audio-player,.local-preview,.episode-notes,.editorial-note,.learning-note,.contact-form,.inquiry-form,.step,.faq-item,.utility-panel,.utility-workspace,.result-panel){background:linear-gradient(145deg,#15263d,#101b2c)!important;border-color:#2b405d!important;color:#e8f1ff!important;box-shadow:inset 0 1px 0 #b4d2ff09,0 7px 22px #0002!important}
+body :is(.helper-card h3,.tool-card h3,.service-content h3,.episode-card h3,.blog-card h3,.entry-info h3,.stats-grid strong,.stats-grid b){color:#f0f6ff!important}
+body :is(.helper-card p,.tool-card p,.service-content p,.episode-card p,.blog-card p,.section-top p,.helper-hero p,.contact p,.cover-heading p,.desk-heading p,.listen-hero p,.entry-info p,.welcome-card p,.login-story p,.learning-note p,.editorial-note p,.tool-seo-help p,.tool-seo-help li){color:#afc1d9!important}
+body :is(.helper-card-action,.text-link,.tool-guide-link,.cover-badge,.local-badge,.count-pill){color:#a6cfff!important}
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea){background:#0b1628!important;color:#e4efff!important;border-color:#314c70!important;accent-color:#68aaff}
+body input::placeholder,body textarea::placeholder{color:#8ca4c3!important}
+body :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:#69a7ff}
+body :is(.helper-search,.language-control,.ph-language-control,.library-filters,.list-toolbar,.format-toolbar,.editor-meta,.attachment,.preview-toolbar,.cover-preview-top,.preview-heading,.editor-actions){background:#101e32!important;border-color:#2b405d!important;color:#c8d9ee!important}
+body :is(.helper-search input,.helper-search kbd){background:transparent!important;color:#d2e3fa!important}
+body :is(.button.primary,.button.dark,.primary-btn,.upload-button,.helper-hero .button){background:linear-gradient(135deg,#3d8df3,#245ac7)!important;color:#fff!important;border-color:#619ef055!important;box-shadow:inset 0 1px 0 #d6e8ff30,0 4px 0 #112f71,0 8px 18px #0003!important}
+body :is(.button.outline,.secondary-btn,.quiet-btn,.cover-quiet,.quiet,.helper-shortcuts>a,.header-cta,.creator-login-link){background:#192e49!important;color:#c4ddff!important;border-color:#355779!important}
+body :is(.helper-shortcuts,.announcement,.ad-wrap,.supporter-card){background:linear-gradient(120deg,#12243b,#1b3050)!important;color:#cbdcf3!important;border-color:#2c4565!important}
+body :is(.helper-tabs button,.filter-btn,.tab-btn,.badge,.nav-mini){background:#15263c!important;color:#b4cae7!important;border-color:#304865!important}
+body :is(.helper-tabs button[aria-pressed=true],.filter-btn.active,.tab-btn.active,.cms-sidebar nav .selected){background:#285cb1!important;color:#fff!important;border-color:#628bc6!important}
+body :is(.helper-card-icon,.tool-icon,.tool-orbit-icon){background:linear-gradient(140deg,#385f92,#172d4d)!important;color:#b7d9ff!important;border-color:#789bcd55!important;box-shadow:inset 1px 2px 2px #b3d4ff20,0 5px 0 #0a172c,0 11px 16px #0005!important}
+body .tool-orbit-item{color:#b9cce6!important}
+body :is(.helper-bottom-nav,.cms-sidebar){background:#0c182aee!important;border-color:#2b405d!important;color:#a9c6e9!important;backdrop-filter:blur(16px)}
+body .helper-bottom-nav a{color:#afc9e9!important}
+body .helper-bottom-nav a:first-child span{background:#203c63!important;border-color:#41638c!important;color:#cbe3ff!important}
+body :is(dialog,.privacy-notice,#floating-ad-preferences,.pwa-reminder,.pwa-install-dialog){background:#122139!important;color:#e8f1ff!important;border-color:#365272!important;box-shadow:0 15px 50px #0005!important}
+body dialog::backdrop{background:#020713b3}
+body :is(.privacy-notice p,dialog p,dialog label,dialog h2,dialog h3,.pwa-reminder p){color:#d0def1!important}
+body :is(a,button,input,select,textarea):focus-visible{outline-color:#8fc6ff!important}
+body :is(.helper-card,.tool-card,.blog-card):hover{border-color:#639ce5!important;box-shadow:0 12px 28px #0004!important}
+body .tool-seo-help{background:#102039!important;color:#ccdcf0!important;border-color:#304762!important}
+body .cover-paper{background:#fff!important;color-scheme:light}
+@media(max-width:760px){body .header nav{background:#101e32!important;border-color:#2b405d!important}}
+@media print{html body{background:#fff!important;color:#111!important;color-scheme:light}}
+/* Inner navigation, workspaces and generated result surfaces. */
+body :is(.workspace,.workspace-top,.workspace-body,.workspace-foot,.workspace-heading,.utility-result,.stats-panel,.quick-start,.directory-sidebar,.empty-tools,.thumbnail-card,.result-card,.result-placeholder,.seo-example,.seo-tool-aside,.blog-hero,#blog-article,.editor-upload,.editor-upload.dragging,.edit-section,.export-section,.upload-label,.desk-controls fieldset,.cover-form fieldset,.editor-main,.cms-main .editor-meta,.cms-page .stats-grid>*,.prose,.resource,.step-card,.contact-box,.contact-card,.faq,.lock-card){background:linear-gradient(135deg,#162940,#101d31)!important;color:#e5efff!important;border-color:#2d4666!important;box-shadow:inset 0 1px 0 #b4d2ff09,0 6px 20px #0002!important}
+body :is(.quick-start>a,.directory-search,.search,.view-switch,.view-switch button,.desk-controls button,.format-toolbar button,.audio-file-label,.editor-step>span,.category-count,.tool-group-heading h3 span,.sample-chips span,.sample-chips button,.sample-input,.sample-generate,.badge,.local-badge,.cover-badge,.entry-icon,.status-badge,.attachment button,.copy-btn,.availability,.privacy-customize,#ad-preferences,#footer-ad-preferences,.popunder-choice,.consent-actions .button.outline){background:#1b3250!important;color:#c7dfff!important;border-color:#3c5d83!important}
+body :is(.filters button,.tabs button,.tool-toolbar button){background:#14253d!important;border-color:#30496b!important;color:#c0d5f0!important}
+body :is(.filters button.active,.tabs button.active,.view-switch button.active,.desk-controls button[aria-pressed=true]){background:linear-gradient(130deg,#357bd5,#244e96)!important;color:#fff!important;border-color:#74adf4!important}
+body :is(.utility-result pre,#tool-result,#advanced-result,#advanced-note,.transcript-text,dialog pre,dialog .result-card,.workspace pre,.prose pre,.seo-example pre){background:#0a1527!important;color:#d7e8ff!important;border-color:#30496b!important}
+body :is(.directory-sidebar p,.sidebar-note p,.workspace p,.workspace-heading p,.utility-result p,.result-placeholder strong,.result-placeholder p,.editor-step,.local-note,.local-note strong,.editor-upload p,.preview-toolbar,.cover-preview-top,.preview-heading,.cover-form legend,.desk-controls legend,.seo-tool-columns p,.seo-tool-aside p,.seo-steps li,.blog-card small,.blog-card span,.blog-hero p,#blog-article>small,.cms-page label,.cms-page .fine,.cms-sidebar nav button,.sidebar-bottom a,.format-toolbar button,.episode-notes p,.episode-notes li,.resource p,.resource-note,.step-card p,.contact-box p,.contact-card p,.faq p,.footer-bottom){color:#b3c8e4!important}
+body :is(.workspace h1,.workspace h2,.workspace h3,.workspace-heading h2,.quick-start strong,.tool-group-heading h3,.result-placeholder strong,.editor-upload h2,.cover-form legend,.blog-card h2,.blog-hero h1,#blog-article h1,#blog-article h2,.seo-tool-aside h2,.seo-example h2,.cms-page h1,.cms-page h2,.cms-page h3,.episode-notes h3,.resource h3,.resource h2,.step-card h3,.contact-box h3,.contact-card h3){color:#eff6ff!important}
+body :is(.cms-page .login-art,.cms-page .welcome-card,.listen-art){background:radial-gradient(ellipse at top right,#385c984d,transparent 65%),linear-gradient(135deg,#152b48,#213e65)!important;color:#b9d7ff!important;border-color:#365476!important}
+body :is(.player-top,.player-actions,.player-privacy,.sidebar-bottom,.sidebar-note,.tool-card-bottom,.workspace-heading,.local-note,.editor-actions,.cover-downloads,.edit-section,.seo-steps li,.utility-directory,.utility-notes details){border-color:#2d4666!important}
+body :is(.pwa-install-card,.pwa-install-steps,.pwa-reminder-actions button){background:#1b3250!important;color:#deecff!important;border-color:#3c5d83!important}
+body dialog :is(input,textarea,select){background:#0b1628!important;color:#e4efff!important}
+body dialog :is(legend,label,small,li){color:#c8daf2!important}
+/* Preserve content pixels, checkerboard transparency and white A4/QR output. */
+body #qr-preview{background:#fff!important;color:#142238!important;color-scheme:light}
